@@ -1,0 +1,35 @@
+protocol = "09B-route-B-v1"
+folds = [0, 1]
+seeds = [2026092501, 2026092502]
+output = "experiments/dynamic_sample_rl_v1"
+
+[classifier]
+epochs = 18
+batch_size = 256
+learning_rate = 0.001
+hidden = 64
+oof_splits = 2
+
+[policy]
+updates = 280
+batch_size = 256
+learning_rate = 0.0005
+hidden = 64
+entropy = 0.003
+cost_per_feature = 0.012
+cost_grid = [-0.002, 0.0, 0.0015, 0.003, 0.006, 0.012]
+target_mean_k = 32
+min_acquisitions = 2
+
+[gate]
+cost_per_feature = 0.012
+
+[dataset]
+source_train = "../dataset/sim_ship_cr_v16n_2x_noise.train.svm"
+source_train_sha256 = "2191fdc297aa49ce6a700df956ec44f68dc13e4c737937b31167543a203d22bb"
+outer_partition = "experiments/k32_reward_robustness_v1/outer-partition.json"
+outer_partition_sha256 = "62235d2fde916ce00cb4fdea0224a08339c9ac26226c43f294074c6160e1fea6"
+source_test_open_count = 0
+expected_rows = 3897
+expected_original_features = 75
+expected_clean_features = 65

@@ -1,0 +1,15 @@
+schema_version = 1
+protocol = "09b-route-c-source-train-only"
+base_config = "configs/v16n/block_rewrite_ppo_v1.toml"
+archive_root = "experiments/improvement_replay_ppo_v1/cases/base"
+output_root = "experiments/complementary_ensemble_v1"
+folds = [0, 1]
+seeds = [2026092501, 2026092502]
+pool_size = 72
+top_score_count = 24
+oof_seed_base = 2026092301
+combination_budget = 300
+rl_gate_bacc_pp = 0.1
+random_seed_salt = 90917
+rl_learning_rate = 0.4
+rl_temperature = 0.3

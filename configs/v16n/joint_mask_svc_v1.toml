@@ -1,0 +1,40 @@
+schema_version = 1
+protocol_version = "09b-route-e-v1"
+
+[dataset]
+source_train = "../dataset/sim_ship_cr_v16n_2x_noise.train.svm"
+source_train_sha256 = "2191fdc297aa49ce6a700df956ec44f68dc13e4c737937b31167543a203d22bb"
+outer_partition = "experiments/k32_reward_robustness_v1/outer-partition.json"
+outer_partition_sha256 = "62235d2fde916ce00cb4fdea0224a08339c9ac26226c43f294074c6160e1fea6"
+source_test_open_count = 0
+expected_rows = 3897
+expected_original_features = 75
+expected_clean_features = 65
+
+[experiment]
+outer_folds = [0, 1]
+seeds = [2026092501, 2026092502]
+graph_threshold = 0.5
+graph_seed_base = 20260915
+inner_seed_base = 2026092201
+
+[scorer]
+folds = 3
+kernel = "rbf"
+class_weight = "balanced"
+C_grid = [0.3, 1.0, 3.0, 10.0]
+gamma_factors = [0.5, 1.0, 2.0]
+include_gamma_1_over_65 = true
+
+[joint]
+min_inner_headroom_pp = 0.2
+min_k = 16
+max_k = 65
+unique_requests_per_arm = 96
+smoke_requests_per_arm = 9
+hidden_dim = 64
+learning_rate = 0.001
+
+[output]
+root = "experiments/joint_mask_svc_v1"
+report = "documents/research-plan/09b-joint-mask-svc-v1-results.md"
