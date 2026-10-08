@@ -1,0 +1,13 @@
+{
+  "name": "e1_stability",
+  "description": "E1 分条件分层 Bootstrap 重复抽样稳定性分析（对应结题报告表 2-11，公共池 D=72，top-16）",
+  "task": "e1_stability",
+  "scr_levels": [-12, 0, 12],
+  "top_k": 16,
+  "n_bootstraps": 10,
+  "iterations": 26,
+  "group_size": 18,
+  "local_swap_interval": 7,
+  "local_swap_candidates": 16,
+  "output_filename": "e1_stability.json"
+}

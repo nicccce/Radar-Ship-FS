@@ -1,0 +1,17 @@
+{
+  "name": "e7_seastate_high_low",
+  "description": "E7 高低海况分组自适应特征选择对比（对应结题报告表 2-20，干净 K=10 与含噪 K=16）",
+  "task": "e7_seastate_high_low",
+  "run_clean": true,
+  "clean_seeds": [0, 1, 2],
+  "clean_budget": 10,
+  "run_noise": true,
+  "noise_seed": 42,
+  "noise_budget": 16,
+  "noise_ssc_iterations": 32,
+  "noise_ssc_group_size": 20,
+  "noise_ssc_local_swap_interval": 6,
+  "device": "auto",
+  "classifier": "StandardScaler + LogisticRegression(C=1.0, solver=lbfgs, max_iter=3000)",
+  "output_filename": "e7_seastate_high_low.json"
+}

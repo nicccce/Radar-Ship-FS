@@ -1,0 +1,16 @@
+{
+  "name": "e7_seastate_4level",
+  "description": "E7 四档有效波高含噪工况多方法对比（对应结题报告表 2-21，Hs in {0.5, 3.0, 5.0, 7.0} m，K=16）",
+  "task": "e7_seastate_4level",
+  "seed": 42,
+  "budget": 16,
+  "waves": [0.5, 3.0, 5.0, 7.0],
+  "hd_iterations": 26,
+  "hd_group_size": 14,
+  "ssc_iterations": 34,
+  "ssc_group_size": 22,
+  "ssc_local_swap_interval": 6,
+  "device": "auto",
+  "classifier": "StandardScaler + LogisticRegression(C=1.0, solver=lbfgs, max_iter=3000)",
+  "output_filename": "e7_seastate_4level.json"
+}

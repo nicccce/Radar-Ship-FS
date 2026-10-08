@@ -1,0 +1,19 @@
+{
+  "name": "e1_binary_clean",
+  "description": "E1 干净仿真数据集二分类特征选择对比（对应结题报告表 2-9、表 2-10 与附表 C-1）",
+  "task": "e1_binary",
+  "variant": "clean",
+  "seeds": [0, 1, 2],
+  "budgets_cd": [6, 10, 15, 17, 18, 19, 22, 25, 37],
+  "budgets_hd": [6, 10, 15, 17, 19, 22, 25, 37],
+  "include_traditional": true,
+  "include_hd_and_historical_rl": true,
+  "cd_iterations": 46,
+  "cd_group_size": 24,
+  "hd_iterations": 40,
+  "hd_group_size": 16,
+  "local_swap_interval": 8,
+  "local_swap_candidates": 20,
+  "classifier": "StandardScaler + LogisticRegression(C=1.0, solver=lbfgs, max_iter=3000)",
+  "output_filename": "e1_binary_clean.json"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "e2_e3_sixclass",
+  "description": "E2 独立六分类识别与 E3 六分类冗余度分析（对应结题报告表 2-14、表 2-15、表 2-16）",
+  "task": "e2_e3_sixclass",
+  "seeds": [0, 1, 2],
+  "main_budgets": {
+    "clean": 36,
+    "noise": 26
+  },
+  "redundancy_k": 15,
+  "iterations": 42,
+  "group_size": 22,
+  "classifier": "StandardScaler + LogisticRegression(C=1.0, solver=lbfgs, max_iter=3000)",
+  "output_filename": "e2_e3_sixclass.json"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "e6_env_slices",
+  "description": "E6 测试集分环境条件切片（波高/角度/SCR + Wilson 95% CI）与表 2-13 二分类向六分类迁移",
+  "task": "e6_env_slices",
+  "e1_clean_file": "e1_binary_clean.json",
+  "e1_noise_file": "e1_binary_noise.json",
+  "clean_budget": 10,
+  "noise_budget": 16,
+  "output_filename": "e6_env_slices.json"
+}

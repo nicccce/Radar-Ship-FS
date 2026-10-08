@@ -1,0 +1,21 @@
+{
+  "name": "e1_binary_noise",
+  "description": "E1 含噪仿真数据集二分类特征选择对比（对应结题报告表 2-10 与附表 C-2）",
+  "task": "e1_binary",
+  "variant": "noise",
+  "seeds": [0, 1, 2],
+  "budgets_cd": [1, 2, 6, 10, 12, 16, 21, 23],
+  "budgets_hd": [6, 10, 12, 16, 23],
+  "include_traditional": true,
+  "include_hd_and_historical_rl": true,
+  "cd_iterations_small_k": 30,
+  "cd_group_size_small_k": 20,
+  "cd_iterations": 46,
+  "cd_group_size": 24,
+  "hd_iterations": 40,
+  "hd_group_size": 16,
+  "local_swap_interval": 8,
+  "local_swap_candidates": 20,
+  "classifier": "StandardScaler + LogisticRegression(C=1.0, solver=lbfgs, max_iter=3000)",
+  "output_filename": "e1_binary_noise.json"
+}
