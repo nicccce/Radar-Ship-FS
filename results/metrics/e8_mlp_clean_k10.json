@@ -1,0 +1,265 @@
+{
+  "job": "e8_clean_k10",
+  "protocol": "3 RL seeds {0,1,2} x 3 ReportMLP seeds {0,1,2} on exact 4354/484/2074 split (Table 2-21)",
+  "rl_seeds": [
+    0,
+    1,
+    2
+  ],
+  "conditions": {
+    "clean_K10": {
+      "all_features": {
+        "lr_4354": 0.9908,
+        "mlp": {
+          "lr": 0.001,
+          "val_mean": 0.9945,
+          "mean": 0.9939,
+          "std": 0.0008,
+          "per_seed": [
+            0.9942,
+            0.9947,
+            0.9928
+          ]
+        }
+      },
+      "across_3_rl_seeds_mean": {
+        "mean": 0.9923,
+        "std": 0.0017,
+        "min": 0.9908,
+        "max": 0.9947,
+        "per_seed": [
+          0.9915,
+          0.9947,
+          0.9908
+        ]
+      },
+      "across_9_runs_pooled": {
+        "mean": 0.9923,
+        "std": 0.0018,
+        "min": 0.9904,
+        "max": 0.9957,
+        "per_seed": [
+          0.9918,
+          0.9918,
+          0.9908,
+          0.9942,
+          0.9957,
+          0.9942,
+          0.9904,
+          0.9908,
+          0.9913
+        ]
+      },
+      "avg_abs_r": {
+        "mean": 0.2104,
+        "std": 0.0182,
+        "min": 0.1851,
+        "max": 0.2273,
+        "per_seed": [
+          0.2273,
+          0.2187,
+          0.1851
+        ]
+      },
+      "val_selected_rl_seed": {
+        "rl_seed": 2,
+        "cv_acc": 0.9919,
+        "val_mlp_mean": 0.9952,
+        "test_mlp": {
+          "lr": 0.001,
+          "val_mean": 0.9952,
+          "mean": 0.9908,
+          "std": 0.0004,
+          "per_seed": [
+            0.9904,
+            0.9908,
+            0.9913
+          ]
+        },
+        "test_lr_4354": 0.9802,
+        "redundancy": {
+          "avg_abs_r": 0.1851,
+          "max_abs_r": 0.8323,
+          "high_corr_gt08_pct": 2.22,
+          "high_corr_gt08_count": 1,
+          "n_pairs": 45
+        },
+        "selected_code_ids_0based": [
+          16,
+          18,
+          23,
+          37,
+          39,
+          40,
+          44,
+          54,
+          59,
+          69
+        ],
+        "selected_feature_names": [
+          "RCS变异系数",
+          "RCS标准偏度系数",
+          "多普勒谱展宽标准差",
+          "微多普勒频率全变差",
+          "近似熵",
+          "信息熵",
+          "多尺度排列熵",
+          "反熵",
+          "本征极化方位角",
+          "距离像相关特征参数"
+        ],
+        "elapsed_seconds": 98.14
+      },
+      "rl_runs": [
+        {
+          "rl_seed": 0,
+          "cv_acc": 0.9934,
+          "val_mlp_mean": 0.9945,
+          "test_mlp": {
+            "lr": 0.001,
+            "val_mean": 0.9945,
+            "mean": 0.9915,
+            "std": 0.0005,
+            "per_seed": [
+              0.9918,
+              0.9918,
+              0.9908
+            ]
+          },
+          "test_lr_4354": 0.9817,
+          "redundancy": {
+            "avg_abs_r": 0.2273,
+            "max_abs_r": 0.8406,
+            "high_corr_gt08_pct": 4.44,
+            "high_corr_gt08_count": 2,
+            "n_pairs": 45
+          },
+          "selected_code_ids_0based": [
+            16,
+            18,
+            22,
+            33,
+            34,
+            40,
+            43,
+            44,
+            52,
+            58
+          ],
+          "selected_feature_names": [
+            "RCS变异系数",
+            "RCS标准偏度系数",
+            "多普勒频移",
+            "时频谱熵",
+            "瞬时微多普勒频率",
+            "信息熵",
+            "功率谱熵",
+            "多尺度排列熵",
+            "散射熵",
+            "去极化系数"
+          ],
+          "elapsed_seconds": 85.86
+        },
+        {
+          "rl_seed": 1,
+          "cv_acc": 0.9923,
+          "val_mlp_mean": 0.9938,
+          "test_mlp": {
+            "lr": 0.001,
+            "val_mean": 0.9938,
+            "mean": 0.9947,
+            "std": 0.0007,
+            "per_seed": [
+              0.9942,
+              0.9957,
+              0.9942
+            ]
+          },
+          "test_lr_4354": 0.9846,
+          "redundancy": {
+            "avg_abs_r": 0.2187,
+            "max_abs_r": 0.8717,
+            "high_corr_gt08_pct": 2.22,
+            "high_corr_gt08_count": 1,
+            "n_pairs": 45
+          },
+          "selected_code_ids_0based": [
+            16,
+            18,
+            26,
+            37,
+            40,
+            43,
+            44,
+            49,
+            54,
+            68
+          ],
+          "selected_feature_names": [
+            "RCS变异系数",
+            "RCS标准偏度系数",
+            "多普勒谱质心",
+            "微多普勒频率全变差",
+            "信息熵",
+            "功率谱熵",
+            "多尺度排列熵",
+            "Pauli分解",
+            "反熵",
+            "极化像相关特征参数"
+          ],
+          "elapsed_seconds": 87.55
+        },
+        {
+          "rl_seed": 2,
+          "cv_acc": 0.9919,
+          "val_mlp_mean": 0.9952,
+          "test_mlp": {
+            "lr": 0.001,
+            "val_mean": 0.9952,
+            "mean": 0.9908,
+            "std": 0.0004,
+            "per_seed": [
+              0.9904,
+              0.9908,
+              0.9913
+            ]
+          },
+          "test_lr_4354": 0.9802,
+          "redundancy": {
+            "avg_abs_r": 0.1851,
+            "max_abs_r": 0.8323,
+            "high_corr_gt08_pct": 2.22,
+            "high_corr_gt08_count": 1,
+            "n_pairs": 45
+          },
+          "selected_code_ids_0based": [
+            16,
+            18,
+            23,
+            37,
+            39,
+            40,
+            44,
+            54,
+            59,
+            69
+          ],
+          "selected_feature_names": [
+            "RCS变异系数",
+            "RCS标准偏度系数",
+            "多普勒谱展宽标准差",
+            "微多普勒频率全变差",
+            "近似熵",
+            "信息熵",
+            "多尺度排列熵",
+            "反熵",
+            "本征极化方位角",
+            "距离像相关特征参数"
+          ],
+          "elapsed_seconds": 98.14
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 358.69
+}

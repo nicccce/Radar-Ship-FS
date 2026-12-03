@@ -1,0 +1,1575 @@
+{
+  "experiment": "e7_seastate_adaptive",
+  "e7_high_low": {
+    "clean_k10": {
+      "all_features": {
+        "low_acc": 0.9901,
+        "high_acc": 0.9877,
+        "mean_acc": 0.9889
+      },
+      "static_cd_grpo": {
+        "low_acc": {
+          "mean": 0.9855,
+          "std": 0.0034,
+          "min": 0.9822,
+          "max": 0.9901,
+          "per_seed": [
+            0.9842,
+            0.9901,
+            0.9822
+          ]
+        },
+        "high_acc": {
+          "mean": 0.988,
+          "std": 0.0016,
+          "min": 0.9858,
+          "max": 0.9896,
+          "per_seed": [
+            0.9858,
+            0.9887,
+            0.9896
+          ]
+        },
+        "mean_acc": {
+          "mean": 0.9868,
+          "std": 0.0019,
+          "min": 0.985,
+          "max": 0.9894,
+          "per_seed": [
+            0.985,
+            0.9894,
+            0.9859
+          ]
+        }
+      },
+      "ssc_hd_marl": {
+        "low_acc": {
+          "mean": 0.9822,
+          "std": 0.0021,
+          "min": 0.9793,
+          "max": 0.9842,
+          "per_seed": [
+            0.9832,
+            0.9842,
+            0.9793
+          ]
+        },
+        "high_acc": {
+          "mean": 0.983,
+          "std": 0.0041,
+          "min": 0.9792,
+          "max": 0.9887,
+          "per_seed": [
+            0.9811,
+            0.9792,
+            0.9887
+          ]
+        },
+        "mean_acc": {
+          "mean": 0.9826,
+          "std": 0.001,
+          "min": 0.9817,
+          "max": 0.984,
+          "per_seed": [
+            0.9821,
+            0.9817,
+            0.984
+          ]
+        },
+        "overlap_per_seed": [
+          4,
+          4,
+          3
+        ]
+      },
+      "ssc_grpo_fs": {
+        "low_acc": {
+          "mean": 0.9836,
+          "std": 0.0017,
+          "min": 0.9813,
+          "max": 0.9852,
+          "per_seed": [
+            0.9852,
+            0.9813,
+            0.9842
+          ]
+        },
+        "high_acc": {
+          "mean": 0.9833,
+          "std": 0.0029,
+          "min": 0.9792,
+          "max": 0.9858,
+          "per_seed": [
+            0.9858,
+            0.9792,
+            0.9849
+          ]
+        },
+        "mean_acc": {
+          "mean": 0.9834,
+          "std": 0.0023,
+          "min": 0.9802,
+          "max": 0.9855,
+          "per_seed": [
+            0.9855,
+            0.9802,
+            0.9846
+          ]
+        },
+        "low_red": {
+          "mean": 0.2042,
+          "std": 0.0102,
+          "min": 0.1898,
+          "max": 0.2118,
+          "per_seed": [
+            0.2109,
+            0.1898,
+            0.2118
+          ]
+        },
+        "high_red": {
+          "mean": 0.1792,
+          "std": 0.0165,
+          "min": 0.1616,
+          "max": 0.2012,
+          "per_seed": [
+            0.2012,
+            0.1616,
+            0.1749
+          ]
+        },
+        "overlap_per_seed": [
+          7,
+          4,
+          5
+        ],
+        "cv_selected_rep": {
+          "seed": 1,
+          "cv_reward_mean": 1.6595,
+          "low_acc": 0.9813,
+          "high_acc": 0.9792,
+          "mean_acc": 0.9802,
+          "overlap": 4,
+          "low_red": 0.1898,
+          "high_red": 0.1616,
+          "low_code_ids": [
+            9,
+            18,
+            22,
+            26,
+            35,
+            40,
+            44,
+            62,
+            67,
+            71
+          ],
+          "high_code_ids": [
+            8,
+            15,
+            20,
+            23,
+            35,
+            40,
+            44,
+            56,
+            62,
+            70
+          ],
+          "low_domains": {
+            "时域": 2,
+            "频域": 2,
+            "时频域": 1,
+            "非线性域": 2,
+            "分数阶变换域": 0,
+            "极化统计域": 1,
+            "极化相关域": 2
+          },
+          "high_domains": {
+            "时域": 2,
+            "频域": 2,
+            "时频域": 1,
+            "非线性域": 2,
+            "分数阶变换域": 0,
+            "极化统计域": 2,
+            "极化相关域": 1
+          }
+        },
+        "runs": [
+          {
+            "seed": 0,
+            "cv_reward_mean": 1.6583,
+            "low_acc": 0.9852,
+            "high_acc": 0.9858,
+            "mean_acc": 0.9855,
+            "overlap": 7,
+            "low_red": 0.2109,
+            "high_red": 0.2012,
+            "low_code_ids": [
+              0,
+              18,
+              23,
+              29,
+              35,
+              37,
+              40,
+              44,
+              62,
+              64
+            ],
+            "high_code_ids": [
+              16,
+              18,
+              23,
+              29,
+              35,
+              39,
+              40,
+              44,
+              62,
+              69
+            ],
+            "low_domains": {
+              "时域": 2,
+              "频域": 2,
+              "时频域": 2,
+              "非线性域": 2,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 1
+            },
+            "high_domains": {
+              "时域": 2,
+              "频域": 2,
+              "时频域": 1,
+              "非线性域": 3,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 1
+            }
+          },
+          {
+            "seed": 1,
+            "cv_reward_mean": 1.6595,
+            "low_acc": 0.9813,
+            "high_acc": 0.9792,
+            "mean_acc": 0.9802,
+            "overlap": 4,
+            "low_red": 0.1898,
+            "high_red": 0.1616,
+            "low_code_ids": [
+              9,
+              18,
+              22,
+              26,
+              35,
+              40,
+              44,
+              62,
+              67,
+              71
+            ],
+            "high_code_ids": [
+              8,
+              15,
+              20,
+              23,
+              35,
+              40,
+              44,
+              56,
+              62,
+              70
+            ],
+            "low_domains": {
+              "时域": 2,
+              "频域": 2,
+              "时频域": 1,
+              "非线性域": 2,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 2
+            },
+            "high_domains": {
+              "时域": 2,
+              "频域": 2,
+              "时频域": 1,
+              "非线性域": 2,
+              "分数阶变换域": 0,
+              "极化统计域": 2,
+              "极化相关域": 1
+            }
+          },
+          {
+            "seed": 2,
+            "cv_reward_mean": 1.6589,
+            "low_acc": 0.9842,
+            "high_acc": 0.9849,
+            "mean_acc": 0.9846,
+            "overlap": 5,
+            "low_red": 0.2118,
+            "high_red": 0.1749,
+            "low_code_ids": [
+              7,
+              18,
+              23,
+              26,
+              35,
+              37,
+              40,
+              44,
+              62,
+              67
+            ],
+            "high_code_ids": [
+              5,
+              20,
+              23,
+              35,
+              40,
+              44,
+              46,
+              50,
+              62,
+              71
+            ],
+            "low_domains": {
+              "时域": 2,
+              "频域": 2,
+              "时频域": 2,
+              "非线性域": 2,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 1
+            },
+            "high_domains": {
+              "时域": 1,
+              "频域": 2,
+              "时频域": 1,
+              "非线性域": 2,
+              "分数阶变换域": 1,
+              "极化统计域": 2,
+              "极化相关域": 1
+            }
+          }
+        ]
+      }
+    },
+    "noise_k16": {
+      "variant": "noise",
+      "budget": 16,
+      "n_low_test": 1014,
+      "n_high_test": 1060,
+      "rows": [
+        {
+          "method": "All-Features (73维)",
+          "low_acc": 0.8708,
+          "high_acc": 0.8811,
+          "mean_acc": 0.876,
+          "overlap": "73/73"
+        },
+        {
+          "method": "单特征准确率排序 (结题报告表2-19)",
+          "low_acc": 0.786,
+          "high_acc": 0.7764,
+          "mean_acc": 0.7812,
+          "overlap": "15/16"
+        },
+        {
+          "method": "DFS (可微分特征选择)",
+          "low_acc": 0.854,
+          "high_acc": 0.8717,
+          "mean_acc": 0.8629,
+          "overlap": "14/16"
+        },
+        {
+          "method": "Static CD-GRPO-FS (无海况自适应消融)",
+          "low_acc": 0.8738,
+          "high_acc": 0.884,
+          "mean_acc": 0.8789,
+          "overlap": "16/16"
+        },
+        {
+          "method": "SSC-HD-MARL-FS (海况自适应多智能体)",
+          "low_acc": 0.8777,
+          "high_acc": 0.8972,
+          "mean_acc": 0.8874,
+          "overlap": "8/16"
+        },
+        {
+          "method": "SSC-GRPO-FS (海况条件自适应强化学习)",
+          "low_acc": 0.8866,
+          "high_acc": 0.8981,
+          "mean_acc": 0.8924,
+          "overlap": "9/16",
+          "low_red": 0.09,
+          "high_red": 0.1855
+        }
+      ],
+      "ssc_low_code_ids": [
+        4,
+        18,
+        21,
+        23,
+        28,
+        29,
+        33,
+        46,
+        48,
+        50,
+        53,
+        55,
+        58,
+        62,
+        65,
+        72
+      ],
+      "ssc_high_code_ids": [
+        5,
+        18,
+        23,
+        24,
+        27,
+        29,
+        33,
+        45,
+        48,
+        49,
+        50,
+        52,
+        53,
+        55,
+        63,
+        65
+      ],
+      "ssc_low_names": [
+        "散射中心数量",
+        "RCS标准偏度系数",
+        "载波因子",
+        "多普勒谱展宽标准差",
+        "带宽序列",
+        "短时功率谱",
+        "时频谱熵",
+        "时域分数阶熵",
+        "Krogager分解",
+        "Cameron分解",
+        "平均散射角",
+        "参数P",
+        "去极化系数",
+        "目标极化形状因子",
+        "极化相关对比度",
+        "极化相关系数均值"
+      ],
+      "ssc_high_names": [
+        "最大散射距离",
+        "RCS标准偏度系数",
+        "多普勒谱展宽标准差",
+        "频谱平滑度度量",
+        "瞬态功率序列",
+        "短时功率谱",
+        "时频谱熵",
+        "波形熵",
+        "Krogager分解",
+        "Pauli分解",
+        "Cameron分解",
+        "散射熵",
+        "平均散射角",
+        "参数P",
+        "极化相关度",
+        "极化相关对比度"
+      ],
+      "ssc_low_domains": {
+        "时域": 2,
+        "频域": 4,
+        "时频域": 1,
+        "非线性域": 0,
+        "分数阶变换域": 1,
+        "极化统计域": 6,
+        "极化相关域": 2
+      },
+      "ssc_high_domains": {
+        "时域": 2,
+        "频域": 4,
+        "时频域": 1,
+        "非线性域": 1,
+        "分数阶变换域": 0,
+        "极化统计域": 6,
+        "极化相关域": 2
+      }
+    }
+  },
+  "four_level_noise_k16": {
+    "budget": 16,
+    "waves": [
+      0.5,
+      3.0,
+      5.0,
+      7.0
+    ],
+    "wave_codes": [
+      "Hs_0.5m",
+      "Hs_3.0m",
+      "Hs_5.0m",
+      "Hs_7.0m"
+    ],
+    "wave_labels": [
+      "H_s=0.5m (1-2级低海况)",
+      "H_s=3.0m (3-4级中海况)",
+      "H_s=5.0m (5级高海况)",
+      "H_s=7.0m (6级极高海况)"
+    ],
+    "methods": [
+      {
+        "category": "全特征基线",
+        "method": "All-Features (73维)",
+        "adaptive_tag": "全量输入",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8747,
+            "roc_auc": 0.9361,
+            "redundancy": 0.1195
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8425,
+            "roc_auc": 0.9254,
+            "redundancy": 0.1209
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.8662,
+            "roc_auc": 0.9429,
+            "redundancy": 0.1214
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8856,
+            "roc_auc": 0.9412,
+            "redundancy": 0.1223
+          }
+        },
+        "mean_accuracy": 0.8673,
+        "mean_auc": 0.9364,
+        "mean_redundancy": 0.121
+      },
+      {
+        "category": "传统静态基线",
+        "method": "静态 MI Top-K",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.807,
+            "roc_auc": 0.7257,
+            "redundancy": 0.5166
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.7609,
+            "roc_auc": 0.7019,
+            "redundancy": 0.5704
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.7685,
+            "roc_auc": 0.7041,
+            "redundancy": 0.5588
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.7653,
+            "roc_auc": 0.6953,
+            "redundancy": 0.5266
+          }
+        },
+        "mean_accuracy": 0.7754,
+        "mean_auc": 0.7067,
+        "mean_redundancy": 0.5431
+      },
+      {
+        "category": "传统静态基线",
+        "method": "静态 F-test",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8645,
+            "roc_auc": 0.9364,
+            "redundancy": 0.364
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8558,
+            "roc_auc": 0.9125,
+            "redundancy": 0.3746
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.8843,
+            "roc_auc": 0.9395,
+            "redundancy": 0.3696
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8757,
+            "roc_auc": 0.9238,
+            "redundancy": 0.3703
+          }
+        },
+        "mean_accuracy": 0.8701,
+        "mean_auc": 0.9281,
+        "mean_redundancy": 0.3696
+      },
+      {
+        "category": "传统静态基线",
+        "method": "静态 mRMR",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8542,
+            "roc_auc": 0.9141,
+            "redundancy": 0.2532
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8387,
+            "roc_auc": 0.8973,
+            "redundancy": 0.2824
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.8716,
+            "roc_auc": 0.9153,
+            "redundancy": 0.2703
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8442,
+            "roc_auc": 0.9109,
+            "redundancy": 0.2614
+          }
+        },
+        "mean_accuracy": 0.8522,
+        "mean_auc": 0.9094,
+        "mean_redundancy": 0.2668
+      },
+      {
+        "category": "传统静态基线",
+        "method": "静态 L1-Lasso",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8727,
+            "roc_auc": 0.9434,
+            "redundancy": 0.2656
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.852,
+            "roc_auc": 0.9285,
+            "redundancy": 0.264
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.8698,
+            "roc_auc": 0.9426,
+            "redundancy": 0.2633
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8797,
+            "roc_auc": 0.9434,
+            "redundancy": 0.2613
+          }
+        },
+        "mean_accuracy": 0.8686,
+        "mean_auc": 0.9395,
+        "mean_redundancy": 0.2636
+      },
+      {
+        "category": "传统静态基线",
+        "method": "静态 RFE",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8747,
+            "roc_auc": 0.9369,
+            "redundancy": 0.2695
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8577,
+            "roc_auc": 0.926,
+            "redundancy": 0.2754
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.8843,
+            "roc_auc": 0.9425,
+            "redundancy": 0.2757
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8757,
+            "roc_auc": 0.9413,
+            "redundancy": 0.2725
+          }
+        },
+        "mean_accuracy": 0.8731,
+        "mean_auc": 0.9367,
+        "mean_redundancy": 0.2733
+      },
+      {
+        "category": "报告基线",
+        "method": "单特征准确率排序(复现)",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8111,
+            "roc_auc": 0.7294,
+            "redundancy": 0.477
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.759,
+            "roc_auc": 0.7196,
+            "redundancy": 0.4921
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.7631,
+            "roc_auc": 0.7019,
+            "redundancy": 0.4811
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.7712,
+            "roc_auc": 0.7204,
+            "redundancy": 0.4745
+          }
+        },
+        "mean_accuracy": 0.7761,
+        "mean_auc": 0.7178,
+        "mean_redundancy": 0.4812
+      },
+      {
+        "category": "结题报告DFS",
+        "method": "DFS-16 (结题报告表2-18固定子集)",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": null,
+            "roc_auc": null,
+            "redundancy": 0.324
+          },
+          "Hs_3.0m": {
+            "accuracy": null,
+            "roc_auc": null,
+            "redundancy": 0.324
+          },
+          "Hs_5.0m": {
+            "accuracy": null,
+            "roc_auc": null,
+            "redundancy": 0.324
+          },
+          "Hs_7.0m": {
+            "accuracy": null,
+            "roc_auc": null,
+            "redundancy": 0.324
+          }
+        },
+        "report_range_str": "86.15% ~ 88.56%",
+        "mean_accuracy": 0.8751,
+        "mean_auc": null,
+        "mean_redundancy": 0.324
+      },
+      {
+        "category": "开源RL基线",
+        "method": "开源基线 Legacy MARLFS",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8111,
+            "roc_auc": 0.898,
+            "redundancy": 0.1233
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.7913,
+            "roc_auc": 0.9002,
+            "redundancy": 0.1136
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.7902,
+            "roc_auc": 0.8909,
+            "redundancy": 0.1178
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8087,
+            "roc_auc": 0.8968,
+            "redundancy": 0.1231
+          }
+        },
+        "mean_accuracy": 0.8003,
+        "mean_auc": 0.8965,
+        "mean_redundancy": 0.1195
+      },
+      {
+        "category": "开源RL基线",
+        "method": "开源基线 Legacy GNN-PPO",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8789,
+            "roc_auc": 0.921,
+            "redundancy": 0.3148
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8425,
+            "roc_auc": 0.8918,
+            "redundancy": 0.3294
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.8463,
+            "roc_auc": 0.8923,
+            "redundancy": 0.332
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8422,
+            "roc_auc": 0.8884,
+            "redundancy": 0.3089
+          }
+        },
+        "mean_accuracy": 0.8525,
+        "mean_auc": 0.8984,
+        "mean_redundancy": 0.3213
+      },
+      {
+        "category": "消融基线(静态RL)",
+        "method": "Static CD-GRPO-FS (无海况自适应消融)",
+        "adaptive_tag": "固定子集",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8665,
+            "roc_auc": 0.9384,
+            "redundancy": 0.153
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8672,
+            "roc_auc": 0.9258,
+            "redundancy": 0.153
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.8861,
+            "roc_auc": 0.9444,
+            "redundancy": 0.151
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8659,
+            "roc_auc": 0.9292,
+            "redundancy": 0.1546
+          }
+        },
+        "mean_accuracy": 0.8714,
+        "mean_auc": 0.9345,
+        "mean_redundancy": 0.1529
+      },
+      {
+        "category": "海况自适应RL",
+        "method": "SSC-HD-MARL-FS (海况自适应多智能体)",
+        "adaptive_tag": "海况自适应",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.8953,
+            "roc_auc": 0.9353,
+            "redundancy": 0.1638
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8843,
+            "roc_auc": 0.9221,
+            "redundancy": 0.1959
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.906,
+            "roc_auc": 0.9429,
+            "redundancy": 0.1291
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8955,
+            "roc_auc": 0.9244,
+            "redundancy": 0.1111
+          }
+        },
+        "mean_accuracy": 0.8953,
+        "mean_auc": 0.9312,
+        "mean_redundancy": 0.15,
+        "domain_distributions": {
+          "Hs_0.5m": {
+            "时域": 4,
+            "频域": 4,
+            "时频域": 1,
+            "非线性域": 0,
+            "分数阶变换域": 1,
+            "极化统计域": 4,
+            "极化相关域": 2
+          },
+          "Hs_3.0m": {
+            "时域": 2,
+            "频域": 1,
+            "时频域": 2,
+            "非线性域": 0,
+            "分数阶变换域": 2,
+            "极化统计域": 7,
+            "极化相关域": 2
+          },
+          "Hs_5.0m": {
+            "时域": 3,
+            "频域": 2,
+            "时频域": 2,
+            "非线性域": 2,
+            "分数阶变换域": 2,
+            "极化统计域": 3,
+            "极化相关域": 2
+          },
+          "Hs_7.0m": {
+            "时域": 2,
+            "频域": 3,
+            "时频域": 2,
+            "非线性域": 2,
+            "分数阶变换域": 1,
+            "极化统计域": 3,
+            "极化相关域": 3
+          }
+        }
+      },
+      {
+        "category": "海况自适应RL",
+        "method": "SSC-GRPO-FS (海况条件策略)",
+        "adaptive_tag": "海况条件策略",
+        "per_wave": {
+          "Hs_0.5m": {
+            "accuracy": 0.9055,
+            "roc_auc": 0.9414,
+            "redundancy": 0.1039
+          },
+          "Hs_3.0m": {
+            "accuracy": 0.8843,
+            "roc_auc": 0.9294,
+            "redundancy": 0.1492
+          },
+          "Hs_5.0m": {
+            "accuracy": 0.9078,
+            "roc_auc": 0.9407,
+            "redundancy": 0.1461
+          },
+          "Hs_7.0m": {
+            "accuracy": 0.8915,
+            "roc_auc": 0.9383,
+            "redundancy": 0.1802
+          }
+        },
+        "mean_accuracy": 0.8973,
+        "mean_auc": 0.9375,
+        "mean_redundancy": 0.1449,
+        "selected_code_ids_0based": {
+          "Hs_0.5m": [
+            4,
+            16,
+            19,
+            21,
+            23,
+            24,
+            27,
+            29,
+            33,
+            35,
+            46,
+            48,
+            49,
+            58,
+            69,
+            71
+          ],
+          "Hs_3.0m": [
+            1,
+            10,
+            19,
+            21,
+            23,
+            24,
+            29,
+            33,
+            35,
+            40,
+            48,
+            50,
+            53,
+            55,
+            63,
+            72
+          ],
+          "Hs_5.0m": [
+            11,
+            19,
+            23,
+            24,
+            29,
+            33,
+            35,
+            39,
+            48,
+            49,
+            50,
+            53,
+            55,
+            64,
+            69,
+            74
+          ],
+          "Hs_7.0m": [
+            18,
+            19,
+            23,
+            24,
+            26,
+            31,
+            37,
+            38,
+            40,
+            48,
+            49,
+            50,
+            55,
+            63,
+            67,
+            74
+          ]
+        },
+        "selected_feature_names": {
+          "Hs_0.5m": [
+            "散射中心数量",
+            "RCS变异系数",
+            "RCS标准峰度系数",
+            "载波因子",
+            "多普勒谱展宽标准差",
+            "频谱平滑度度量",
+            "瞬态功率序列",
+            "短时功率谱",
+            "时频谱熵",
+            "主多普勒通道等级熵",
+            "时域分数阶熵",
+            "Krogager分解",
+            "Pauli分解",
+            "去极化系数",
+            "距离像相关特征参数",
+            "HRRP极化相似性"
+          ],
+          "Hs_3.0m": [
+            "峰值个数",
+            "平均幅度特征",
+            "RCS标准峰度系数",
+            "载波因子",
+            "多普勒谱展宽标准差",
+            "频谱平滑度度量",
+            "短时功率谱",
+            "时频谱熵",
+            "主多普勒通道等级熵",
+            "信息熵",
+            "Krogager分解",
+            "Cameron分解",
+            "平均散射角",
+            "参数P",
+            "极化相关度",
+            "极化相关系数均值"
+          ],
+          "Hs_5.0m": [
+            "RCS均值",
+            "RCS标准峰度系数",
+            "多普勒谱展宽标准差",
+            "频谱平滑度度量",
+            "短时功率谱",
+            "时频谱熵",
+            "主多普勒通道等级熵",
+            "近似熵",
+            "Krogager分解",
+            "Pauli分解",
+            "Cameron分解",
+            "平均散射角",
+            "参数P",
+            "极化相关特征最小值",
+            "距离像相关特征参数",
+            "最强点平均位置差"
+          ],
+          "Hs_7.0m": [
+            "RCS标准偏度系数",
+            "RCS标准峰度系数",
+            "多普勒谱展宽标准差",
+            "频谱平滑度度量",
+            "多普勒谱质心",
+            "微多普勒半周期频差最大值",
+            "微多普勒频率全变差",
+            "盒维数",
+            "信息熵",
+            "Krogager分解",
+            "Pauli分解",
+            "Cameron分解",
+            "参数P",
+            "极化相关度",
+            "极化相关起伏度",
+            "最强点平均位置差"
+          ]
+        },
+        "domain_distributions": {
+          "Hs_0.5m": {
+            "时域": 3,
+            "频域": 5,
+            "时频域": 2,
+            "非线性域": 0,
+            "分数阶变换域": 1,
+            "极化统计域": 3,
+            "极化相关域": 2
+          },
+          "Hs_3.0m": {
+            "时域": 3,
+            "频域": 4,
+            "时频域": 2,
+            "非线性域": 1,
+            "分数阶变换域": 0,
+            "极化统计域": 4,
+            "极化相关域": 2
+          },
+          "Hs_5.0m": {
+            "时域": 2,
+            "频域": 3,
+            "时频域": 2,
+            "非线性域": 1,
+            "分数阶变换域": 0,
+            "极化统计域": 5,
+            "极化相关域": 3
+          },
+          "Hs_7.0m": {
+            "时域": 2,
+            "频域": 3,
+            "时频域": 2,
+            "非线性域": 2,
+            "分数阶变换域": 0,
+            "极化统计域": 4,
+            "极化相关域": 3
+          }
+        }
+      }
+    ],
+    "cross_wave_matrix": [
+      [
+        0.9055,
+        0.8501,
+        0.8897,
+        0.8757
+      ],
+      [
+        0.8604,
+        0.8843,
+        0.8807,
+        0.8718
+      ],
+      [
+        0.8604,
+        0.8634,
+        0.9078,
+        0.8698
+      ],
+      [
+        0.8645,
+        0.8577,
+        0.8825,
+        0.8915
+      ]
+    ],
+    "ssc_history": [
+      {
+        "iteration": 1,
+        "Hs_0.5m_elite_acc": 0.8809034907597536,
+        "Hs_0.5m_group_rew": 1.5638443231582642,
+        "Hs_3.0m_elite_acc": 0.8652751423149905,
+        "Hs_3.0m_group_rew": 1.5285197496414185,
+        "Hs_5.0m_elite_acc": 0.8860759493670886,
+        "Hs_5.0m_group_rew": 1.5576907396316528,
+        "Hs_7.0m_elite_acc": 0.8777120315581854,
+        "Hs_7.0m_group_rew": 1.5651881694793701,
+        "mean_elite_acc": 0.8774916535000046
+      },
+      {
+        "iteration": 2,
+        "Hs_0.5m_elite_acc": 0.8809034907597536,
+        "Hs_0.5m_group_rew": 1.5682445764541626,
+        "Hs_3.0m_elite_acc": 0.8652751423149905,
+        "Hs_3.0m_group_rew": 1.5484951734542847,
+        "Hs_5.0m_elite_acc": 0.8933092224231465,
+        "Hs_5.0m_group_rew": 1.590807318687439,
+        "Hs_7.0m_elite_acc": 0.8816568047337278,
+        "Hs_7.0m_group_rew": 1.5689682960510254,
+        "mean_elite_acc": 0.8802861650579046
+      },
+      {
+        "iteration": 3,
+        "Hs_0.5m_elite_acc": 0.8809034907597536,
+        "Hs_0.5m_group_rew": 1.5777188539505005,
+        "Hs_3.0m_elite_acc": 0.8652751423149905,
+        "Hs_3.0m_group_rew": 1.5535190105438232,
+        "Hs_5.0m_elite_acc": 0.8933092224231465,
+        "Hs_5.0m_group_rew": 1.6050384044647217,
+        "Hs_7.0m_elite_acc": 0.8816568047337278,
+        "Hs_7.0m_group_rew": 1.5816833972930908,
+        "mean_elite_acc": 0.8802861650579046
+      },
+      {
+        "iteration": 4,
+        "Hs_0.5m_elite_acc": 0.8809034907597536,
+        "Hs_0.5m_group_rew": 1.5725051164627075,
+        "Hs_3.0m_elite_acc": 0.8652751423149905,
+        "Hs_3.0m_group_rew": 1.546868920326233,
+        "Hs_5.0m_elite_acc": 0.8933092224231465,
+        "Hs_5.0m_group_rew": 1.6057217121124268,
+        "Hs_7.0m_elite_acc": 0.883629191321499,
+        "Hs_7.0m_group_rew": 1.5893288850784302,
+        "mean_elite_acc": 0.8807792617048474
+      },
+      {
+        "iteration": 5,
+        "Hs_0.5m_elite_acc": 0.8809034907597536,
+        "Hs_0.5m_group_rew": 1.580348253250122,
+        "Hs_3.0m_elite_acc": 0.8671726755218216,
+        "Hs_3.0m_group_rew": 1.5567930936813354,
+        "Hs_5.0m_elite_acc": 0.8933092224231465,
+        "Hs_5.0m_group_rew": 1.605536699295044,
+        "Hs_7.0m_elite_acc": 0.883629191321499,
+        "Hs_7.0m_group_rew": 1.594648838043213,
+        "mean_elite_acc": 0.8812536450065552
+      },
+      {
+        "iteration": 6,
+        "Hs_0.5m_elite_acc": 0.893223819301848,
+        "Hs_0.5m_group_rew": 1.5876864194869995,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.5557780265808105,
+        "Hs_5.0m_elite_acc": 0.9005424954792043,
+        "Hs_5.0m_group_rew": 1.6094015836715698,
+        "Hs_7.0m_elite_acc": 0.8875739644970414,
+        "Hs_7.0m_group_rew": 1.5987789630889893,
+        "mean_elite_acc": 0.88902577190681
+      },
+      {
+        "iteration": 7,
+        "Hs_0.5m_elite_acc": 0.893223819301848,
+        "Hs_0.5m_group_rew": 1.5979645252227783,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.564056396484375,
+        "Hs_5.0m_elite_acc": 0.9005424954792043,
+        "Hs_5.0m_group_rew": 1.6063610315322876,
+        "Hs_7.0m_elite_acc": 0.8875739644970414,
+        "Hs_7.0m_group_rew": 1.607296109199524,
+        "mean_elite_acc": 0.88902577190681
+      },
+      {
+        "iteration": 8,
+        "Hs_0.5m_elite_acc": 0.893223819301848,
+        "Hs_0.5m_group_rew": 1.600243330001831,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.571641206741333,
+        "Hs_5.0m_elite_acc": 0.9005424954792043,
+        "Hs_5.0m_group_rew": 1.6135655641555786,
+        "Hs_7.0m_elite_acc": 0.8875739644970414,
+        "Hs_7.0m_group_rew": 1.6054030656814575,
+        "mean_elite_acc": 0.88902577190681
+      },
+      {
+        "iteration": 9,
+        "Hs_0.5m_elite_acc": 0.8952772073921971,
+        "Hs_0.5m_group_rew": 1.6036087274551392,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.5740939378738403,
+        "Hs_5.0m_elite_acc": 0.9005424954792043,
+        "Hs_5.0m_group_rew": 1.6173038482666016,
+        "Hs_7.0m_elite_acc": 0.8875739644970414,
+        "Hs_7.0m_group_rew": 1.6088893413543701,
+        "mean_elite_acc": 0.8895391189293972
+      },
+      {
+        "iteration": 10,
+        "Hs_0.5m_elite_acc": 0.8952772073921971,
+        "Hs_0.5m_group_rew": 1.6077860593795776,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.5786494016647339,
+        "Hs_5.0m_elite_acc": 0.9005424954792043,
+        "Hs_5.0m_group_rew": 1.620765209197998,
+        "Hs_7.0m_elite_acc": 0.8875739644970414,
+        "Hs_7.0m_group_rew": 1.6076812744140625,
+        "mean_elite_acc": 0.8895391189293972
+      },
+      {
+        "iteration": 11,
+        "Hs_0.5m_elite_acc": 0.8952772073921971,
+        "Hs_0.5m_group_rew": 1.6108206510543823,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.581936001777649,
+        "Hs_5.0m_elite_acc": 0.9005424954792043,
+        "Hs_5.0m_group_rew": 1.623677134513855,
+        "Hs_7.0m_elite_acc": 0.8875739644970414,
+        "Hs_7.0m_group_rew": 1.6109882593154907,
+        "mean_elite_acc": 0.8895391189293972
+      },
+      {
+        "iteration": 12,
+        "Hs_0.5m_elite_acc": 0.9034907597535934,
+        "Hs_0.5m_group_rew": 1.6249152421951294,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.5835292339324951,
+        "Hs_5.0m_elite_acc": 0.9023508137432188,
+        "Hs_5.0m_group_rew": 1.6241099834442139,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.611230731010437,
+        "mean_elite_acc": 0.8930307798796355
+      },
+      {
+        "iteration": 13,
+        "Hs_0.5m_elite_acc": 0.9034907597535934,
+        "Hs_0.5m_group_rew": 1.6243209838867188,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.5840309858322144,
+        "Hs_5.0m_elite_acc": 0.9023508137432188,
+        "Hs_5.0m_group_rew": 1.6266216039657593,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6119232177734375,
+        "mean_elite_acc": 0.8930307798796355
+      },
+      {
+        "iteration": 14,
+        "Hs_0.5m_elite_acc": 0.9034907597535934,
+        "Hs_0.5m_group_rew": 1.6315467357635498,
+        "Hs_3.0m_elite_acc": 0.8747628083491461,
+        "Hs_3.0m_group_rew": 1.5876959562301636,
+        "Hs_5.0m_elite_acc": 0.9023508137432188,
+        "Hs_5.0m_group_rew": 1.6282557249069214,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6159281730651855,
+        "mean_elite_acc": 0.8930307798796355
+      },
+      {
+        "iteration": 15,
+        "Hs_0.5m_elite_acc": 0.9034907597535934,
+        "Hs_0.5m_group_rew": 1.6367112398147583,
+        "Hs_3.0m_elite_acc": 0.8766603415559773,
+        "Hs_3.0m_group_rew": 1.5909276008605957,
+        "Hs_5.0m_elite_acc": 0.9023508137432188,
+        "Hs_5.0m_group_rew": 1.63037109375,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.619335651397705,
+        "mean_elite_acc": 0.8935051631813433
+      },
+      {
+        "iteration": 16,
+        "Hs_0.5m_elite_acc": 0.9034907597535934,
+        "Hs_0.5m_group_rew": 1.6341198682785034,
+        "Hs_3.0m_elite_acc": 0.8766603415559773,
+        "Hs_3.0m_group_rew": 1.591522216796875,
+        "Hs_5.0m_elite_acc": 0.9023508137432188,
+        "Hs_5.0m_group_rew": 1.627597451210022,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6222091913223267,
+        "mean_elite_acc": 0.8935051631813433
+      },
+      {
+        "iteration": 17,
+        "Hs_0.5m_elite_acc": 0.9034907597535934,
+        "Hs_0.5m_group_rew": 1.638553261756897,
+        "Hs_3.0m_elite_acc": 0.8785578747628083,
+        "Hs_3.0m_group_rew": 1.593782901763916,
+        "Hs_5.0m_elite_acc": 0.9023508137432188,
+        "Hs_5.0m_group_rew": 1.6323603391647339,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6243706941604614,
+        "mean_elite_acc": 0.8939795464830511
+      },
+      {
+        "iteration": 18,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6330519914627075,
+        "Hs_3.0m_elite_acc": 0.8823529411764706,
+        "Hs_3.0m_group_rew": 1.5851553678512573,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6257495880126953,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6113072633743286,
+        "mean_elite_acc": 0.8967978988070648
+      },
+      {
+        "iteration": 19,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6331286430358887,
+        "Hs_3.0m_elite_acc": 0.8823529411764706,
+        "Hs_3.0m_group_rew": 1.5874695777893066,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6267414093017578,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6173291206359863,
+        "mean_elite_acc": 0.8967978988070648
+      },
+      {
+        "iteration": 20,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.634517788887024,
+        "Hs_3.0m_elite_acc": 0.8823529411764706,
+        "Hs_3.0m_group_rew": 1.590243935585022,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6322789192199707,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6194828748703003,
+        "mean_elite_acc": 0.8967978988070648
+      },
+      {
+        "iteration": 21,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6334450244903564,
+        "Hs_3.0m_elite_acc": 0.8823529411764706,
+        "Hs_3.0m_group_rew": 1.5909730195999146,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6322276592254639,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6203594207763672,
+        "mean_elite_acc": 0.8967978988070648
+      },
+      {
+        "iteration": 22,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6392441987991333,
+        "Hs_3.0m_elite_acc": 0.8823529411764706,
+        "Hs_3.0m_group_rew": 1.5951670408248901,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6365841627120972,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6250381469726562,
+        "mean_elite_acc": 0.8967978988070648
+      },
+      {
+        "iteration": 23,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6407043933868408,
+        "Hs_3.0m_elite_acc": 0.8823529411764706,
+        "Hs_3.0m_group_rew": 1.5966072082519531,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6408244371414185,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6255794763565063,
+        "mean_elite_acc": 0.8967978988070648
+      },
+      {
+        "iteration": 24,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6412036418914795,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.596211314201355,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6384861469268799,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.625556230545044,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 25,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.638492465019226,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.5985110998153687,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6406662464141846,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 26,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6365628242492676,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.6002825498580933,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.643436312675476,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 27,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6403216123580933,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.6015632152557373,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.644485354423523,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 28,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.641067624092102,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.6030293703079224,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.643714189529419,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 29,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6398259401321411,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.6018368005752563,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6438469886779785,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 30,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6411372423171997,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.6043881177902222,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6447513103485107,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 31,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6396690607070923,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.6045688390731812,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6400638818740845,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 32,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.641095757484436,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.6036632061004639,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6455334424972534,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 33,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6413627862930298,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.604800820350647,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6461008787155151,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      },
+      {
+        "iteration": 34,
+        "Hs_0.5m_elite_acc": 0.9055441478439425,
+        "Hs_0.5m_group_rew": 1.6413627862930298,
+        "Hs_3.0m_elite_acc": 0.8842504743833017,
+        "Hs_3.0m_group_rew": 1.604880928993225,
+        "Hs_5.0m_elite_acc": 0.9077757685352622,
+        "Hs_5.0m_group_rew": 1.6427115201950073,
+        "Hs_7.0m_elite_acc": 0.8915187376725838,
+        "Hs_7.0m_group_rew": 1.6259379386901855,
+        "mean_elite_acc": 0.8972722821087726
+      }
+    ]
+  }
+}

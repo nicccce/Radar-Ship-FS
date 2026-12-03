@@ -1,0 +1,12 @@
+{
+  "name": "e9_common_input",
+  "description": "E9 共同输入模型对比实验（对应结题报告表 2-24，4354拟合 / 484验证 / 2074测试，3 RL种子 x LR/3-MLP种子）",
+  "task": "e9_common_input",
+  "rl_seeds": [0, 1, 2],
+  "conditions": [
+    {"name": "clean", "matrix_key": "X_clean", "budget": 10},
+    {"name": "noise", "matrix_key": "X_noise", "budget": 16}
+  ],
+  "classifier": "LogisticRegression(C=1.0, lbfgs) & ReportMLP(d->128->64->1, 3 seeds)",
+  "output_filename": "e9_common_input.json"
+}

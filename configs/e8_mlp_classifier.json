@@ -1,0 +1,16 @@
+{
+  "name": "e8_mlp_classifier",
+  "description": "E8 深度分类器（特征向量 -> 3层MLP）对比实验（对应结题报告表 2-22，3 RL种子 x 3 MLP种子）",
+  "task": "e8_mlp_classifier",
+  "rl_seeds": [0, 1, 2],
+  "conditions": [
+    {"variant": "clean", "budget": 10},
+    {"variant": "noise", "budget": 10},
+    {"variant": "noise", "budget": 16}
+  ],
+  "mlp_search_epochs": 38,
+  "iterations": 34,
+  "group_size": 24,
+  "classifier": "ReportMLP(d->128->64->1, ReLU, Dropout=0.3, Adam, lr in {1e-3, 3e-4}, 4354/484/2074)",
+  "output_filename": "e8_mlp_classifier.json"
+}

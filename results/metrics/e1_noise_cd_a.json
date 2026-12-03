@@ -1,0 +1,889 @@
+{
+  "job": "e1_noise_cd_a",
+  "protocol": "train-only 3-fold CV RL search (seeds={0,1,2}); one-shot exact LR(C=1.0, lbfgs, max_iter=3000) test eval",
+  "variant": "noise",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": {
+    "1": {
+      "cd_grpo_fs": {
+        "test_acc_4838": {
+          "mean": 0.7845,
+          "std": 0.0,
+          "min": 0.7845,
+          "max": 0.7845,
+          "per_seed": [
+            0.7845,
+            0.7845,
+            0.7845
+          ]
+        },
+        "test_acc_4354": {
+          "mean": 0.783,
+          "std": 0.0,
+          "min": 0.783,
+          "max": 0.783,
+          "per_seed": [
+            0.783,
+            0.783,
+            0.783
+          ]
+        },
+        "avg_abs_r": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "cv_selected_rep": {
+          "seed": 1,
+          "cv_acc": 0.7873,
+          "cv_reward": 1.292,
+          "test_acc_4838": 0.7845,
+          "test_acc_4354": 0.783,
+          "redundancy": {
+            "avg_abs_r": 0.0,
+            "max_abs_r": 0.0,
+            "high_corr_gt08_pct": 0.0,
+            "n_pairs": 0
+          },
+          "domain_coverage": 1,
+          "domain_distribution": {
+            "时域": 0,
+            "频域": 0,
+            "时频域": 0,
+            "非线性域": 0,
+            "分数阶变换域": 0,
+            "极化统计域": 1,
+            "极化相关域": 0
+          },
+          "selected_clean_indices": [
+            48
+          ],
+          "selected_code_ids_0based": [
+            50
+          ],
+          "selected_feature_names": [
+            "Cameron分解"
+          ],
+          "elapsed_seconds": 1.96
+        },
+        "runs": [
+          {
+            "seed": 0,
+            "cv_acc": 0.7871,
+            "cv_reward": 1.2917,
+            "test_acc_4838": 0.7845,
+            "test_acc_4354": 0.783,
+            "redundancy": {
+              "avg_abs_r": 0.0,
+              "max_abs_r": 0.0,
+              "high_corr_gt08_pct": 0.0,
+              "n_pairs": 0
+            },
+            "domain_coverage": 1,
+            "domain_distribution": {
+              "时域": 0,
+              "频域": 0,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              48
+            ],
+            "selected_code_ids_0based": [
+              50
+            ],
+            "selected_feature_names": [
+              "Cameron分解"
+            ],
+            "elapsed_seconds": 2.93
+          },
+          {
+            "seed": 1,
+            "cv_acc": 0.7873,
+            "cv_reward": 1.292,
+            "test_acc_4838": 0.7845,
+            "test_acc_4354": 0.783,
+            "redundancy": {
+              "avg_abs_r": 0.0,
+              "max_abs_r": 0.0,
+              "high_corr_gt08_pct": 0.0,
+              "n_pairs": 0
+            },
+            "domain_coverage": 1,
+            "domain_distribution": {
+              "时域": 0,
+              "频域": 0,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              48
+            ],
+            "selected_code_ids_0based": [
+              50
+            ],
+            "selected_feature_names": [
+              "Cameron分解"
+            ],
+            "elapsed_seconds": 1.96
+          },
+          {
+            "seed": 2,
+            "cv_acc": 0.7865,
+            "cv_reward": 1.2908,
+            "test_acc_4838": 0.7845,
+            "test_acc_4354": 0.783,
+            "redundancy": {
+              "avg_abs_r": 0.0,
+              "max_abs_r": 0.0,
+              "high_corr_gt08_pct": 0.0,
+              "n_pairs": 0
+            },
+            "domain_coverage": 1,
+            "domain_distribution": {
+              "时域": 0,
+              "频域": 0,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              48
+            ],
+            "selected_code_ids_0based": [
+              50
+            ],
+            "selected_feature_names": [
+              "Cameron分解"
+            ],
+            "elapsed_seconds": 2.02
+          }
+        ]
+      }
+    },
+    "2": {
+      "cd_grpo_fs": {
+        "test_acc_4838": {
+          "mean": 0.8452,
+          "std": 0.0,
+          "min": 0.8452,
+          "max": 0.8452,
+          "per_seed": [
+            0.8452,
+            0.8452,
+            0.8452
+          ]
+        },
+        "test_acc_4354": {
+          "mean": 0.8438,
+          "std": 0.0,
+          "min": 0.8438,
+          "max": 0.8438,
+          "per_seed": [
+            0.8438,
+            0.8438,
+            0.8438
+          ]
+        },
+        "avg_abs_r": {
+          "mean": 0.1071,
+          "std": 0.0,
+          "min": 0.1071,
+          "max": 0.1071,
+          "per_seed": [
+            0.1071,
+            0.1071,
+            0.1071
+          ]
+        },
+        "cv_selected_rep": {
+          "seed": 0,
+          "cv_acc": 0.8547,
+          "cv_reward": 1.4382,
+          "test_acc_4838": 0.8452,
+          "test_acc_4354": 0.8438,
+          "redundancy": {
+            "avg_abs_r": 0.1071,
+            "max_abs_r": 0.1071,
+            "high_corr_gt08_pct": 0.0,
+            "high_corr_gt08_count": 0,
+            "n_pairs": 1
+          },
+          "domain_coverage": 2,
+          "domain_distribution": {
+            "时域": 1,
+            "频域": 0,
+            "时频域": 0,
+            "非线性域": 0,
+            "分数阶变换域": 0,
+            "极化统计域": 1,
+            "极化相关域": 0
+          },
+          "selected_clean_indices": [
+            18,
+            48
+          ],
+          "selected_code_ids_0based": [
+            19,
+            50
+          ],
+          "selected_feature_names": [
+            "RCS标准峰度系数",
+            "Cameron分解"
+          ],
+          "elapsed_seconds": 10.75
+        },
+        "runs": [
+          {
+            "seed": 0,
+            "cv_acc": 0.8547,
+            "cv_reward": 1.4382,
+            "test_acc_4838": 0.8452,
+            "test_acc_4354": 0.8438,
+            "redundancy": {
+              "avg_abs_r": 0.1071,
+              "max_abs_r": 0.1071,
+              "high_corr_gt08_pct": 0.0,
+              "high_corr_gt08_count": 0,
+              "n_pairs": 1
+            },
+            "domain_coverage": 2,
+            "domain_distribution": {
+              "时域": 1,
+              "频域": 0,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              18,
+              48
+            ],
+            "selected_code_ids_0based": [
+              19,
+              50
+            ],
+            "selected_feature_names": [
+              "RCS标准峰度系数",
+              "Cameron分解"
+            ],
+            "elapsed_seconds": 10.75
+          },
+          {
+            "seed": 1,
+            "cv_acc": 0.8539,
+            "cv_reward": 1.437,
+            "test_acc_4838": 0.8452,
+            "test_acc_4354": 0.8438,
+            "redundancy": {
+              "avg_abs_r": 0.1071,
+              "max_abs_r": 0.1071,
+              "high_corr_gt08_pct": 0.0,
+              "high_corr_gt08_count": 0,
+              "n_pairs": 1
+            },
+            "domain_coverage": 2,
+            "domain_distribution": {
+              "时域": 1,
+              "频域": 0,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              18,
+              48
+            ],
+            "selected_code_ids_0based": [
+              19,
+              50
+            ],
+            "selected_feature_names": [
+              "RCS标准峰度系数",
+              "Cameron分解"
+            ],
+            "elapsed_seconds": 10.92
+          },
+          {
+            "seed": 2,
+            "cv_acc": 0.8545,
+            "cv_reward": 1.4378,
+            "test_acc_4838": 0.8452,
+            "test_acc_4354": 0.8438,
+            "redundancy": {
+              "avg_abs_r": 0.1071,
+              "max_abs_r": 0.1071,
+              "high_corr_gt08_pct": 0.0,
+              "high_corr_gt08_count": 0,
+              "n_pairs": 1
+            },
+            "domain_coverage": 2,
+            "domain_distribution": {
+              "时域": 1,
+              "频域": 0,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 1,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              18,
+              48
+            ],
+            "selected_code_ids_0based": [
+              19,
+              50
+            ],
+            "selected_feature_names": [
+              "RCS标准峰度系数",
+              "Cameron分解"
+            ],
+            "elapsed_seconds": 11.0
+          }
+        ]
+      }
+    },
+    "6": {
+      "cd_grpo_fs": {
+        "test_acc_4838": {
+          "mean": 0.8756,
+          "std": 0.0008,
+          "min": 0.8746,
+          "max": 0.8766,
+          "per_seed": [
+            0.8766,
+            0.8746,
+            0.8756
+          ]
+        },
+        "test_acc_4354": {
+          "mean": 0.875,
+          "std": 0.0009,
+          "min": 0.8737,
+          "max": 0.8756,
+          "per_seed": [
+            0.8756,
+            0.8756,
+            0.8737
+          ]
+        },
+        "avg_abs_r": {
+          "mean": 0.2051,
+          "std": 0.0038,
+          "min": 0.2011,
+          "max": 0.2102,
+          "per_seed": [
+            0.2011,
+            0.2041,
+            0.2102
+          ]
+        },
+        "cv_selected_rep": {
+          "seed": 1,
+          "cv_acc": 0.8793,
+          "cv_reward": 1.484,
+          "test_acc_4838": 0.8746,
+          "test_acc_4354": 0.8756,
+          "redundancy": {
+            "avg_abs_r": 0.2041,
+            "max_abs_r": 0.7925,
+            "high_corr_gt08_pct": 0.0,
+            "high_corr_gt08_count": 0,
+            "n_pairs": 15
+          },
+          "domain_coverage": 4,
+          "domain_distribution": {
+            "时域": 1,
+            "频域": 1,
+            "时频域": 1,
+            "非线性域": 0,
+            "分数阶变换域": 0,
+            "极化统计域": 3,
+            "极化相关域": 0
+          },
+          "selected_clean_indices": [
+            18,
+            22,
+            32,
+            46,
+            48,
+            51
+          ],
+          "selected_code_ids_0based": [
+            19,
+            23,
+            33,
+            48,
+            50,
+            53
+          ],
+          "selected_feature_names": [
+            "RCS标准峰度系数",
+            "多普勒谱展宽标准差",
+            "时频谱熵",
+            "Krogager分解",
+            "Cameron分解",
+            "平均散射角"
+          ],
+          "elapsed_seconds": 67.09
+        },
+        "runs": [
+          {
+            "seed": 0,
+            "cv_acc": 0.8785,
+            "cv_reward": 1.4828,
+            "test_acc_4838": 0.8766,
+            "test_acc_4354": 0.8756,
+            "redundancy": {
+              "avg_abs_r": 0.2011,
+              "max_abs_r": 0.7925,
+              "high_corr_gt08_pct": 0.0,
+              "high_corr_gt08_count": 0,
+              "n_pairs": 15
+            },
+            "domain_coverage": 4,
+            "domain_distribution": {
+              "时域": 1,
+              "频域": 1,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 3,
+              "极化相关域": 1
+            },
+            "selected_clean_indices": [
+              18,
+              22,
+              46,
+              48,
+              51,
+              64
+            ],
+            "selected_code_ids_0based": [
+              19,
+              23,
+              48,
+              50,
+              53,
+              66
+            ],
+            "selected_feature_names": [
+              "RCS标准峰度系数",
+              "多普勒谱展宽标准差",
+              "Krogager分解",
+              "Cameron分解",
+              "平均散射角",
+              "极化相关特征反熵"
+            ],
+            "elapsed_seconds": 67.68
+          },
+          {
+            "seed": 1,
+            "cv_acc": 0.8793,
+            "cv_reward": 1.484,
+            "test_acc_4838": 0.8746,
+            "test_acc_4354": 0.8756,
+            "redundancy": {
+              "avg_abs_r": 0.2041,
+              "max_abs_r": 0.7925,
+              "high_corr_gt08_pct": 0.0,
+              "high_corr_gt08_count": 0,
+              "n_pairs": 15
+            },
+            "domain_coverage": 4,
+            "domain_distribution": {
+              "时域": 1,
+              "频域": 1,
+              "时频域": 1,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 3,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              18,
+              22,
+              32,
+              46,
+              48,
+              51
+            ],
+            "selected_code_ids_0based": [
+              19,
+              23,
+              33,
+              48,
+              50,
+              53
+            ],
+            "selected_feature_names": [
+              "RCS标准峰度系数",
+              "多普勒谱展宽标准差",
+              "时频谱熵",
+              "Krogager分解",
+              "Cameron分解",
+              "平均散射角"
+            ],
+            "elapsed_seconds": 67.09
+          },
+          {
+            "seed": 2,
+            "cv_acc": 0.8768,
+            "cv_reward": 1.4805,
+            "test_acc_4838": 0.8756,
+            "test_acc_4354": 0.8737,
+            "redundancy": {
+              "avg_abs_r": 0.2102,
+              "max_abs_r": 0.798,
+              "high_corr_gt08_pct": 0.0,
+              "high_corr_gt08_count": 0,
+              "n_pairs": 15
+            },
+            "domain_coverage": 4,
+            "domain_distribution": {
+              "时域": 2,
+              "频域": 1,
+              "时频域": 0,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 2,
+              "极化相关域": 1
+            },
+            "selected_clean_indices": [
+              10,
+              18,
+              22,
+              46,
+              51,
+              68
+            ],
+            "selected_code_ids_0based": [
+              10,
+              19,
+              23,
+              48,
+              53,
+              70
+            ],
+            "selected_feature_names": [
+              "平均幅度特征",
+              "RCS标准峰度系数",
+              "多普勒谱展宽标准差",
+              "Krogager分解",
+              "平均散射角",
+              "HRRP平均极化幅度比"
+            ],
+            "elapsed_seconds": 102.63
+          }
+        ]
+      }
+    },
+    "10": {
+      "cd_grpo_fs": {
+        "test_acc_4838": {
+          "mean": 0.8762,
+          "std": 0.0013,
+          "min": 0.8751,
+          "max": 0.878,
+          "per_seed": [
+            0.8756,
+            0.878,
+            0.8751
+          ]
+        },
+        "test_acc_4354": {
+          "mean": 0.8754,
+          "std": 0.002,
+          "min": 0.8732,
+          "max": 0.878,
+          "per_seed": [
+            0.8751,
+            0.878,
+            0.8732
+          ]
+        },
+        "avg_abs_r": {
+          "mean": 0.1584,
+          "std": 0.0185,
+          "min": 0.1357,
+          "max": 0.181,
+          "per_seed": [
+            0.1584,
+            0.181,
+            0.1357
+          ]
+        },
+        "cv_selected_rep": {
+          "seed": 0,
+          "cv_acc": 0.8803,
+          "cv_reward": 1.4881,
+          "test_acc_4838": 0.8756,
+          "test_acc_4354": 0.8751,
+          "redundancy": {
+            "avg_abs_r": 0.1584,
+            "max_abs_r": 0.7925,
+            "high_corr_gt08_pct": 0.0,
+            "high_corr_gt08_count": 0,
+            "n_pairs": 45
+          },
+          "domain_coverage": 5,
+          "domain_distribution": {
+            "时域": 2,
+            "频域": 3,
+            "时频域": 1,
+            "非线性域": 1,
+            "分数阶变换域": 0,
+            "极化统计域": 3,
+            "极化相关域": 0
+          },
+          "selected_clean_indices": [
+            5,
+            18,
+            20,
+            21,
+            24,
+            31,
+            40,
+            46,
+            48,
+            51
+          ],
+          "selected_code_ids_0based": [
+            5,
+            19,
+            21,
+            22,
+            25,
+            32,
+            41,
+            48,
+            50,
+            53
+          ],
+          "selected_feature_names": [
+            "最大散射距离",
+            "RCS标准峰度系数",
+            "载波因子",
+            "多普勒频移",
+            "功率谱变化区间",
+            "微多普勒主频率",
+            "峰值幅值分布熵",
+            "Krogager分解",
+            "Cameron分解",
+            "平均散射角"
+          ],
+          "elapsed_seconds": 90.42
+        },
+        "runs": [
+          {
+            "seed": 0,
+            "cv_acc": 0.8803,
+            "cv_reward": 1.4881,
+            "test_acc_4838": 0.8756,
+            "test_acc_4354": 0.8751,
+            "redundancy": {
+              "avg_abs_r": 0.1584,
+              "max_abs_r": 0.7925,
+              "high_corr_gt08_pct": 0.0,
+              "high_corr_gt08_count": 0,
+              "n_pairs": 45
+            },
+            "domain_coverage": 5,
+            "domain_distribution": {
+              "时域": 2,
+              "频域": 3,
+              "时频域": 1,
+              "非线性域": 1,
+              "分数阶变换域": 0,
+              "极化统计域": 3,
+              "极化相关域": 0
+            },
+            "selected_clean_indices": [
+              5,
+              18,
+              20,
+              21,
+              24,
+              31,
+              40,
+              46,
+              48,
+              51
+            ],
+            "selected_code_ids_0based": [
+              5,
+              19,
+              21,
+              22,
+              25,
+              32,
+              41,
+              48,
+              50,
+              53
+            ],
+            "selected_feature_names": [
+              "最大散射距离",
+              "RCS标准峰度系数",
+              "载波因子",
+              "多普勒频移",
+              "功率谱变化区间",
+              "微多普勒主频率",
+              "峰值幅值分布熵",
+              "Krogager分解",
+              "Cameron分解",
+              "平均散射角"
+            ],
+            "elapsed_seconds": 90.42
+          },
+          {
+            "seed": 1,
+            "cv_acc": 0.8805,
+            "cv_reward": 1.4871,
+            "test_acc_4838": 0.878,
+            "test_acc_4354": 0.878,
+            "redundancy": {
+              "avg_abs_r": 0.181,
+              "max_abs_r": 0.9995,
+              "high_corr_gt08_pct": 4.44,
+              "high_corr_gt08_count": 2,
+              "n_pairs": 45
+            },
+            "domain_coverage": 5,
+            "domain_distribution": {
+              "时域": 1,
+              "频域": 2,
+              "时频域": 2,
+              "非线性域": 0,
+              "分数阶变换域": 0,
+              "极化统计域": 4,
+              "极化相关域": 1
+            },
+            "selected_clean_indices": [
+              18,
+              24,
+              26,
+              30,
+              36,
+              46,
+              47,
+              48,
+              51,
+              70
+            ],
+            "selected_code_ids_0based": [
+              19,
+              25,
+              27,
+              31,
+              37,
+              48,
+              49,
+              50,
+              53,
+              72
+            ],
+            "selected_feature_names": [
+              "RCS标准峰度系数",
+              "功率谱变化区间",
+              "瞬态功率序列",
+              "微多普勒半周期频差最大值",
+              "微多普勒频率全变差",
+              "Krogager分解",
+              "Pauli分解",
+              "Cameron分解",
+              "平均散射角",
+              "极化相关系数均值"
+            ],
+            "elapsed_seconds": 71.0
+          },
+          {
+            "seed": 2,
+            "cv_acc": 0.8789,
+            "cv_reward": 1.4864,
+            "test_acc_4838": 0.8751,
+            "test_acc_4354": 0.8732,
+            "redundancy": {
+              "avg_abs_r": 0.1357,
+              "max_abs_r": 0.8193,
+              "high_corr_gt08_pct": 2.22,
+              "high_corr_gt08_count": 1,
+              "n_pairs": 45
+            },
+            "domain_coverage": 6,
+            "domain_distribution": {
+              "时域": 1,
+              "频域": 2,
+              "时频域": 0,
+              "非线性域": 1,
+              "分数阶变换域": 1,
+              "极化统计域": 4,
+              "极化相关域": 1
+            },
+            "selected_clean_indices": [
+              18,
+              22,
+              25,
+              41,
+              45,
+              46,
+              47,
+              51,
+              60,
+              61
+            ],
+            "selected_code_ids_0based": [
+              19,
+              23,
+              26,
+              43,
+              47,
+              48,
+              49,
+              53,
+              62,
+              63
+            ],
+            "selected_feature_names": [
+              "RCS标准峰度系数",
+              "多普勒谱展宽标准差",
+              "多普勒谱质心",
+              "功率谱熵",
+              "分数阶香农熵",
+              "Krogager分解",
+              "Pauli分解",
+              "平均散射角",
+              "目标极化形状因子",
+              "极化相关度"
+            ],
+            "elapsed_seconds": 68.19
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 526.76
+}

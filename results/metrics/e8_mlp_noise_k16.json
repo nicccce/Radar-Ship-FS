@@ -1,0 +1,313 @@
+{
+  "job": "e8_noise_k16",
+  "protocol": "3 RL seeds {0,1,2} x 3 ReportMLP seeds {0,1,2} on exact 4354/484/2074 split (Table 2-21)",
+  "rl_seeds": [
+    0,
+    1,
+    2
+  ],
+  "conditions": {
+    "noise_K16": {
+      "all_features": {
+        "lr_4354": 0.877,
+        "mlp": {
+          "lr": 0.001,
+          "val_mean": 0.8946,
+          "mean": 0.8981,
+          "std": 0.0009,
+          "per_seed": [
+            0.8987,
+            0.8968,
+            0.8987
+          ]
+        }
+      },
+      "across_3_rl_seeds_mean": {
+        "mean": 0.8959,
+        "std": 0.002,
+        "min": 0.8941,
+        "max": 0.8987,
+        "per_seed": [
+          0.8949,
+          0.8941,
+          0.8987
+        ]
+      },
+      "across_9_runs_pooled": {
+        "mean": 0.8959,
+        "std": 0.0034,
+        "min": 0.8891,
+        "max": 0.9026,
+        "per_seed": [
+          0.8954,
+          0.8934,
+          0.8959,
+          0.8973,
+          0.8891,
+          0.8959,
+          0.9026,
+          0.8978,
+          0.8959
+        ]
+      },
+      "avg_abs_r": {
+        "mean": 0.1902,
+        "std": 0.0186,
+        "min": 0.1639,
+        "max": 0.2046,
+        "per_seed": [
+          0.2046,
+          0.2021,
+          0.1639
+        ]
+      },
+      "val_selected_rl_seed": {
+        "rl_seed": 0,
+        "cv_acc": 0.9043,
+        "val_mlp_mean": 0.8953,
+        "test_mlp": {
+          "lr": 0.001,
+          "val_mean": 0.8953,
+          "mean": 0.8949,
+          "std": 0.001,
+          "per_seed": [
+            0.8954,
+            0.8934,
+            0.8959
+          ]
+        },
+        "test_lr_4354": 0.8597,
+        "redundancy": {
+          "avg_abs_r": 0.2046,
+          "max_abs_r": 0.9995,
+          "high_corr_gt08_pct": 6.67,
+          "high_corr_gt08_count": 8,
+          "n_pairs": 120
+        },
+        "selected_code_ids_0based": [
+          10,
+          16,
+          18,
+          19,
+          22,
+          24,
+          30,
+          40,
+          44,
+          48,
+          49,
+          50,
+          55,
+          56,
+          70,
+          73
+        ],
+        "selected_feature_names": [
+          "平均幅度特征",
+          "RCS变异系数",
+          "RCS标准偏度系数",
+          "RCS标准峰度系数",
+          "多普勒频移",
+          "频谱平滑度度量",
+          "交叉协方差系数",
+          "信息熵",
+          "多尺度排列熵",
+          "Krogager分解",
+          "Pauli分解",
+          "Cameron分解",
+          "参数P",
+          "行列式模",
+          "HRRP平均极化幅度比",
+          "极化相关系数平滑度"
+        ],
+        "elapsed_seconds": 91.41
+      },
+      "rl_runs": [
+        {
+          "rl_seed": 0,
+          "cv_acc": 0.9043,
+          "val_mlp_mean": 0.8953,
+          "test_mlp": {
+            "lr": 0.001,
+            "val_mean": 0.8953,
+            "mean": 0.8949,
+            "std": 0.001,
+            "per_seed": [
+              0.8954,
+              0.8934,
+              0.8959
+            ]
+          },
+          "test_lr_4354": 0.8597,
+          "redundancy": {
+            "avg_abs_r": 0.2046,
+            "max_abs_r": 0.9995,
+            "high_corr_gt08_pct": 6.67,
+            "high_corr_gt08_count": 8,
+            "n_pairs": 120
+          },
+          "selected_code_ids_0based": [
+            10,
+            16,
+            18,
+            19,
+            22,
+            24,
+            30,
+            40,
+            44,
+            48,
+            49,
+            50,
+            55,
+            56,
+            70,
+            73
+          ],
+          "selected_feature_names": [
+            "平均幅度特征",
+            "RCS变异系数",
+            "RCS标准偏度系数",
+            "RCS标准峰度系数",
+            "多普勒频移",
+            "频谱平滑度度量",
+            "交叉协方差系数",
+            "信息熵",
+            "多尺度排列熵",
+            "Krogager分解",
+            "Pauli分解",
+            "Cameron分解",
+            "参数P",
+            "行列式模",
+            "HRRP平均极化幅度比",
+            "极化相关系数平滑度"
+          ],
+          "elapsed_seconds": 91.41
+        },
+        {
+          "rl_seed": 1,
+          "cv_acc": 0.9045,
+          "val_mlp_mean": 0.8871,
+          "test_mlp": {
+            "lr": 0.001,
+            "val_mean": 0.8871,
+            "mean": 0.8941,
+            "std": 0.0036,
+            "per_seed": [
+              0.8973,
+              0.8891,
+              0.8959
+            ]
+          },
+          "test_lr_4354": 0.8558,
+          "redundancy": {
+            "avg_abs_r": 0.2021,
+            "max_abs_r": 0.9321,
+            "high_corr_gt08_pct": 5.0,
+            "high_corr_gt08_count": 6,
+            "n_pairs": 120
+          },
+          "selected_code_ids_0based": [
+            0,
+            4,
+            10,
+            13,
+            16,
+            18,
+            19,
+            22,
+            27,
+            31,
+            43,
+            48,
+            49,
+            55,
+            56,
+            68
+          ],
+          "selected_feature_names": [
+            "时域包络起伏度",
+            "散射中心数量",
+            "平均幅度特征",
+            "RCS极大值",
+            "RCS变异系数",
+            "RCS标准偏度系数",
+            "RCS标准峰度系数",
+            "多普勒频移",
+            "瞬态功率序列",
+            "微多普勒半周期频差最大值",
+            "功率谱熵",
+            "Krogager分解",
+            "Pauli分解",
+            "参数P",
+            "行列式模",
+            "极化像相关特征参数"
+          ],
+          "elapsed_seconds": 130.59
+        },
+        {
+          "rl_seed": 2,
+          "cv_acc": 0.9059,
+          "val_mlp_mean": 0.8891,
+          "test_mlp": {
+            "lr": 0.001,
+            "val_mean": 0.8891,
+            "mean": 0.8987,
+            "std": 0.0028,
+            "per_seed": [
+              0.9026,
+              0.8978,
+              0.8959
+            ]
+          },
+          "test_lr_4354": 0.8621,
+          "redundancy": {
+            "avg_abs_r": 0.1639,
+            "max_abs_r": 0.9321,
+            "high_corr_gt08_pct": 2.5,
+            "high_corr_gt08_count": 3,
+            "n_pairs": 120
+          },
+          "selected_code_ids_0based": [
+            0,
+            1,
+            13,
+            16,
+            18,
+            19,
+            22,
+            30,
+            44,
+            45,
+            46,
+            48,
+            50,
+            53,
+            56,
+            70
+          ],
+          "selected_feature_names": [
+            "时域包络起伏度",
+            "峰值个数",
+            "RCS极大值",
+            "RCS变异系数",
+            "RCS标准偏度系数",
+            "RCS标准峰度系数",
+            "多普勒频移",
+            "交叉协方差系数",
+            "多尺度排列熵",
+            "波形熵",
+            "时域分数阶熵",
+            "Krogager分解",
+            "Cameron分解",
+            "平均散射角",
+            "行列式模",
+            "HRRP平均极化幅度比"
+          ],
+          "elapsed_seconds": 104.88
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 432.16
+}
