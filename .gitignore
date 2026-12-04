@@ -9,6 +9,7 @@ dist/
 build/
 .venv/
 venv/
+data/v3_261202/
 results/runs/
 logs/
 tmp/
