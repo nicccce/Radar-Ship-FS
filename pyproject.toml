@@ -7,6 +7,7 @@ name = "radar-rl-fs"
 version = "1.0.0"
 description = "Reinforcement Learning Feature Selection for Sea Radar Target Recognition"
 readme = "README.md"
+license = {text = "AGPL-3.0-or-later"}
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24.0",

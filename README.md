@@ -133,3 +133,12 @@ python run.py --plot-flowcharts
 python src/run_unified_baselines.py --config configs/v16n/unified.toml
 python src/run_irfs.py --config configs/v16n/research_baseline.toml
 ```
+
+---
+
+## 五、开源协议（License）
+
+本项目采用 **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** 强传染性开源协议发布：
+
+- 任何对本项目的修改、二次开发、分发或通过网络/服务端提供部署调用，均须在相同 **AGPL-3.0** 协议下公开完整对应源代码，并保留原始版权声明与修改说明；
+- 如需用于闭源商业集成或非 AGPL 授权场景，请提前联系作者获取书面商业许可。
