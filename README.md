@@ -1,190 +1,135 @@
-# Radar-Ship-FS
+# 海面雷达目标识别强化学习特征选择系统（Radar-RL-FS）
 
-Radar-Ship-FS 是面向雷达舰船数据的特征选择实验工程。当前代码基底来自
-[Yigal-Meshulam/interactive-rl-feature-selection](https://github.com/Yigal-Meshulam/interactive-rl-feature-selection)，
-后续项目代码将在该 MIT 开源复现的基础上继续修改、接入自有数据，并按路线一实验协议补齐统一评价流程。
+本代码库为海面雷达目标（舰船与角反射器）识别任务中的**强化学习特征选择与海况自适应特征组合**交付工程，完整实现并封装了单智能体共线性感知策略（`CD-GRPO-FS`）、分层物理域多智能体协同策略（`HD-MARL-FS`）及海况条件自适应策略网络（`SSC-GRPO-FS` / `SSC-HD-MARL-FS`），同时保留了既有强化学习基线框架（`MARLFS`、`GNN-PPO`、`IRFS`）、经典传统特征选择基线（`MI Top-K`、`F-test`、`mRMR`、`L1-Lasso`、`RFE`、单特征准确率排序）以及与结题报告 **2.2.5 实验验证** 各表一一对应的实验配置文件与图表生成脚本。
 
-上游基底主要覆盖：
+---
 
-- 传统特征选择 baseline；
-- `marlfs` 多智能体强化学习 baseline；
-- `full_irfs` 及 Trainer、个性化奖励、fixed / trained-GCN 状态编码；
-- 多随机种子实验产物和聚合统计。
-
-本项目第一阶段采用的实验叙事是：
+## 一、目录结构
 
 ```text
-All Features / KBest / 连续可微子集
-        -> MARLFS
-        -> Full-IRFS-fixed
-        -> Full-IRFS-trained-GCN
+Radar-RL-FS/
+├── README.md                          # 本说明文档
+├── run.py                             # 统一命令行入口（按配置文件复现各实验/生成图表）
+├── pyproject.toml                     # 项目构建与 pytest 配置
+├── requirements.txt                   # Python 依赖清单
+├── configs/                           # 与结题报告最终各表一一对应的实验配置文件
+│   ├── e1_binary_clean.json           # E1 干净二分类全局对比（表 2-9 / 表 2-10 / 附表 C-1）
+│   ├── e1_binary_noise.json           # E1 含噪二分类全局对比（表 2-10 / 附表 C-2）
+│   ├── e1_stability.json              # E1 分条件 Bootstrap 稳定性（表 2-11）
+│   ├── e2_e3_sixclass.json            # E2 独立六分类与 E3 冗余度（表 2-14 / 2-15 / 2-16）
+│   ├── e6_env_slices.json             # E6 分环境切片（表 2-18）与六分类迁移（表 2-13）
+│   ├── e7_seastate_high_low.json      # E7 高低海况自适应对比（表 2-20）
+│   ├── e7_seastate_4level.json        # E7 四档有效波高含噪自适应对比（表 2-21）
+│   ├── e8_mlp_classifier.json         # E8 深度分类器 MLP 对比（表 2-22）
+│   ├── e9_common_input.json           # E9 共同输入与开源时序模型对比（表 2-24）
+│   └── v16n/                          # 既有 RL 基线与传统方法 TOML 配置
+├── docs/
+│   ├── method_overview.md             # 强化学习特征选择方法技术文档（第 2.2.4 节）
+│   └── experimental_validation.md     # 实验验证与对比分析文档（第 2.2.5 节）
+├── data/
+│   └── v3_261202/                     # 四极化舰船与角反射器仿真数据集（干净/含噪/元数据/E9输入）
+├── src/
+│   ├── rl_fs/                         # 本文强化学习特征选择核心算法包
+│   │   ├── cd_grpo_fs.py              # CD-GRPO-FS：共线性与低秩协同感知自回归指针 GRPO
+│   │   ├── hd_marl_fs.py              # HD-MARL-FS：分层物理域注意力通信多智能体与 Owen 反事实信度分配
+│   │   ├── ssc_grpo_fs.py             # SSC-GRPO-FS：海况条件 FiLM 调制自适应策略网络
+│   │   ├── evaluators.py              # 位掩码并行缓存评估器（LR / 3折CV / 海况 / CUDA批并行MLP）与基线接口
+│   │   ├── dataset.py                 # 数据加载、七大物理域映射与分层划分
+│   │   └── metrics.py                 # 逻辑回归、3种子 ReportMLP、冗余度、Kuncheva 指数与 Wilson CI
+│   ├── radar_ship_fs/                 # 既有单智能体图指针 RL（GNN-PPO）与统一基线框架
+│   ├── engine/                        # 既有多智能体 RL（MARLFS / IRFS）引擎
+│   ├── state/                         # 特征关联图与 GCN 状态编码器
+│   ├── reward/                        # 预算与个性化奖励模块
+│   ├── trainers/                      # 下游分类器与决策树特征重要性模块
+│   └── data/                          # 既有数据加载与分层切分模块
+├── experiments/
+│   ├── run_suite.py                   # 配置驱动统一实验调度引擎
+│   ├── plot_figures.py                # 结题报告 2.2.5 实验对比图生成脚本（300 DPI PNG）
+│   └── plot_flowcharts.py             # 算法框架流程图生成脚本（PNG + 可编辑 SVG）
+├── results/
+│   ├── metrics/                       # 各实验（E1~E9）结构化评估指标 JSON
+│   ├── tables/                        # 最终对比结果汇总表（Markdown）
+│   └── figures/                       # 最终高清实验对比图与方法架构图（PNG/SVG）
+└── tests/                             # 单元测试套件（含既有框架测试与交付包冒烟测试）
 ```
 
-阶段 2 的 RL 搜索在 80% development 内使用固定分层 5 折 Decision Tree 平均准确率作为反馈，
-外层 20% test 在搜索期保持密封。RL 筛选完成后，独立评价入口用全部 development 训练新的
-Decision Tree，再在 test 上统一比较 All Features、KBest 和三种 RL 前面筛选出的特征。
-Logistic Regression scorer 仍保留为可选的独立评价模块，但不进入 RL engine 或 reward。
+---
 
-## 目录结构
+## 二、核心算法简介
 
-```text
-.
-|-- src/                    # 上游 IRFS/MARLFS 代码主体
-|-- tests/                  # 上游测试
-|-- documents/              # 论文、架构说明、技术记录
-|   `-- experiment-log.md   # 项目实验日志
-|-- configs/                # 项目级配置草稿和说明
-|-- data/                   # 本地数据目录，内容默认不入库
-|   |-- raw/                # 原始数据
-|   |-- processed/          # 清洗或切分后的中间数据
-|   `-- external/           # 第三方公开数据或示例数据
-|-- experiments/            # 程序自动生成的逐次运行产物
-|-- results/                # 汇总后的表格、图和模型文件
-|-- logs/                   # 本地运行日志
-|-- pyproject.toml
-|-- requirements.lock
-`-- README.md
-```
+1. **`CD-GRPO-FS`**（`src/rl_fs/cd_grpo_fs.py`）
+   - 基于共线性与低秩协同矩阵（$S = UV^\top$）的自回归指针策略网络；
+   - 采用无 Critic 的组相对策略优化（GRPO）降低价值估计方差，结合多样性精英归档（Niching Archive）自模仿（SIL）及 LOO 引导的 1-Swap / 2-Swap 局部精修；
+   - 奖励函数融合分类识别精度、ROC-AUC、Hinge 软约束冗余折扣与物理域覆盖熵，并基于位掩码哈希实现多核并行缓存评估。
+2. **`HD-MARL-FS`**（`src/rl_fs/hd_marl_fs.py`）
+   - 将 75 维雷达特征按物理机理划分为 7 大物理域（时域、频域、时频域、非线性域、分数阶变换域、极化统计域、极化相关域），由顶层预算分配器与 7 个跨物理域注意力通信智能体协同决策；
+   - 基于 Leave-One-Domain-Out（Owen）反事实边际贡献进行物理域级信度分配。
+3. **`SSC-GRPO-FS` / `SSC-HD-MARL-FS`**（`src/rl_fs/ssc_grpo_fs.py`）
+   - 将有效波高 $H_s$ 与海面风速等环境观测编码为条件向量 $e$，经 `ConditionEncoder + FiLM` 调制注入策略网络 $\pi_\theta(S \mid e)$，实现不同海况条件下最优特征组合的自适应切换。
 
-## 环境安装
+---
 
-建议使用 Python 3.10 或更新版本。当前已在 `dl-lab` 环境的 Python 3.10.20、torch 1.11.0+cu113 上验证通过。
+## 三、环境准备
+
+推荐使用 Python 3.10+ 环境（支持 CPU 直接运行，E8/E9 深度分类器实验推荐使用 CUDA GPU 加速）：
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.lock
-python -m pip install --no-deps -e .
+pip install -r requirements.txt
 ```
 
-若直接复用已有的 `dl-lab` conda 环境，并希望保留其中已有的 CUDA torch，可只补齐缺失依赖：
+运行单元测试验证环境与核心模块：
 
 ```bash
-conda run -n dl-lab python -m pip install pandas scikit-learn pytest ruff mrmr-selection
+pytest tests/test_rl_fs_delivery.py -v
 ```
 
-依赖声明见 [pyproject.toml](pyproject.toml)，pip 锁定依赖见 [requirements.lock](requirements.lock)；
-已通过全量测试的实际 `dl-lab` 快照见 [environment.dl-lab.yml](environment.dl-lab.yml)。
+---
 
-## 快速验证
+## 四、快速开始与实验复现
 
-先用上游自带的 WDBC 数据跑通最小流程：
+### 1. 查看全部可用实验配置
 
 ```bash
-python src/run_irfs.py --dataset wdbc --seeds 42 --state-encoder fixed
+python run.py --list
 ```
 
-再运行 trained-GCN 状态编码：
+### 2. 结题报告各表与实验配置对应关系
+
+| 报告位置 | 实验内容 | 配置文件 | 复现命令 |
+| :---: | :--- | :--- | :--- |
+| 表 2-9 / 表 2-10 / 附表 C-1 | E1 干净二分类多预算特征选择对比 | `configs/e1_binary_clean.json` | `python run.py --config configs/e1_binary_clean.json` |
+| 表 2-10 / 附表 C-2 | E1 含噪二分类多预算特征选择对比 | `configs/e1_binary_noise.json` | `python run.py --config configs/e1_binary_noise.json` |
+| 表 2-11 | E1 分条件 Bootstrap 重复抽样稳定性 | `configs/e1_stability.json` | `python run.py --config configs/e1_stability.json` |
+| 表 2-14 / 表 2-15 / 表 2-16 | E2 独立六分类与 E3 特征冗余度分析 | `configs/e2_e3_sixclass.json` | `python run.py --config configs/e2_e3_sixclass.json` |
+| 表 2-13 / 表 2-18 | E6 分环境条件切片与二分类向六分类迁移 | `configs/e6_env_slices.json` | `python run.py --config configs/e6_env_slices.json` |
+| 表 2-20 | E7 高低海况分组自适应特征选择（干净/含噪） | `configs/e7_seastate_high_low.json` | `python run.py --config configs/e7_seastate_high_low.json` |
+| 表 2-21 | E7 四档有效波高含噪工况自适应对比 | `configs/e7_seastate_4level.json` | `python run.py --config configs/e7_seastate_4level.json` |
+| 表 2-22 | E8 深度分类器（特征向量 → MLP）对比 | `configs/e8_mlp_classifier.json` | `python run.py --config configs/e8_mlp_classifier.json --device auto` |
+| 表 2-24 | E9 共同输入与开源时序模型对比 | `configs/e9_common_input.json` | `python run.py --config configs/e9_common_input.json --device auto` |
+
+> 默认数据集路径为 `data/v3_261202`，可通过 `--data-dir <PATH>` 或环境变量 `RADAR_DATA_DIR` 指定；实验输出默认保存至 `results/runs/`（可通过 `--out-dir <PATH>` 覆盖）。
+
+### 3. 一键运行实验套件与生成图表
 
 ```bash
-python src/run_irfs.py --dataset wdbc --seeds 42 --state-encoder trained_gcn
+# 运行核心二分类与海况自适应套件（E1 + E6 + E7）
+python run.py --suite core --device auto
+
+# 运行完整 E1~E9 套件
+python run.py --suite all --device auto
+
+# 重新生成实验对比图（输出至 results/figures/）
+python run.py --plot-figures
+
+# 重新生成方法架构流程图 PNG/SVG（输出至 results/figures/）
+python run.py --plot-flowcharts
 ```
 
-如需打开额外 Trainer 消融：
+### 4. 运行既有 RL 基线框架（MARLFS / GNN-PPO / 传统基线）
+
+`src/` 与 `configs/v16n/` 保留了前期多智能体强化学习（`IRFS` / `MARLFS`）、图指针强化学习（`GNN-PPO`）及统一基线评测模块，可直接调用，例如：
 
 ```bash
-python src/run_irfs.py --dataset wdbc --seeds 42 --diagnostic-ablations
+python src/run_unified_baselines.py --config configs/v16n/unified.toml
+python src/run_irfs.py --config configs/v16n/research_baseline.toml
 ```
-
-默认实验产物会写入 `experiments/<dataset>/seed-<seed>/`，跨随机种子的聚合结果写入
-`experiments/<dataset>/aggregate.json`。
-
-## stable_v1 训练内核
-
-新的工程化入口只读取版本化 TOML，默认配置是
-[`configs/v16n/stable.toml`](configs/v16n/stable.toml)。先检查展开后的 seed/method 矩阵：
-
-```bash
-conda run -n dl-lab env PYTHONPATH=src \
-  python -m radar_ship_fs.experiment dry-run --config configs/v16n/stable.toml
-```
-
-确认后运行；`--seed`、`--method` 只能过滤 TOML 已声明的矩阵，不能覆盖超参数：
-
-```bash
-conda run -n dl-lab env PYTHONPATH=src \
-  python -m radar_ship_fs.experiment run --config configs/v16n/stable.toml --resume
-```
-
-stable 内核使用 joint replay、批量状态编码、Double DQN、独立 target QSystem、Huber mean loss、
-全局梯度裁剪和线性 epsilon 调度。每个 `seed/method` 目录统一生成：
-
-- `manifest.json`：规范化配置、SHA-256、数据身份、Git 与运行时版本；
-- `training.csv` / `training.jsonl`：同一不可变 observer 事件产生的逐步诊断；
-- `selection.json`：保留原选择核心字段并追加 stable 诊断；
-- `checkpoint.pt`：online/target、optimizer、joint replay、scheduler、advisor 与 RNG 状态。
-
-结果根目录由 `algorithm_version + config_hash` 独占，不允许 legacy/stable 或不同配置混写。
-`full_irfs_trained_gcn` 已实现并有集成测试，但在默认 TOML 中保持关闭。
-
-下面的 `src/run_stage2_*.py` 是冻结的 `legacy_v1` 历史复现入口。它们继续使用原目录、签名和
-完成产物，不再承接 stable 训练功能；新代码也通过架构测试禁止导入这些脚本。
-
-## v16n_2x_noise 科研比较入口
-
-旧 `configs/v16n/run_experiments.toml` 与 `experiments/v16n_2x_noise/` 是 2026-08-15 协议的历史复现材料，不代表当前公平比较协议。旧 README 曾把本数据误写成 1843/461 行和 54 个有效特征；实际 source-train/source-test 为 3897/1671 行，原始 75 列经 source-train-only 清洗后为 65 列。source-test 已在历史开发中反复查看，后续只能称为复用诊断，不能重新宣称全新的独立验证。
-
-下一阶段冻结协议见 `documents/research-plan/protocol.md`，审计证据见 `documents/research-plan/01-protocol-audit.md`。新主配置是 `configs/v16n/research_baseline.toml`，它明确区分 MI Top-K、MI-ordered accept 和 exhaustive forward greedy，统一 DQN/PPO 的 source-train inner-CV scorer，并完全关闭随机 feature ID 对 PPO node feature、候选池、shaping 和 objective 的影响。
-
-先只解析配置：
-
-```bash
-conda run -n dl-lab env PYTHONPATH=src python -m radar_ship_fs.experiment dry-run --config configs/v16n/research_baseline.toml
-```
-
-正式运行前应再次核对数据 hash、代码状态和预算；不要把 `research_smoke.toml` 的输出用作科研结论。选择全部冻结后，最终评价入口为：
-
-```bash
-conda run -n dl-lab env PYTHONPATH=src python src/run_domain_gcn_screen_eval.py --config configs/v16n/research_baseline.toml
-```
-
-该入口会把 source-test 明确标记为 `reused_source_test_diagnostic_only`。
-
-
-## 数据约定
-
-本地数据内容不提交到 Git。建议按下面约定放置：
-
-- `data/raw/`：原始数据，只做备份和读取；
-- `data/processed/`：清洗、对齐、切分后的中间数据；
-- `data/external/`：公开数据、上游示例数据或临时对照数据。
-
-接入自有标注数据时，优先只修改数据适配层，使加载函数输出：
-
-```python
-X  # shape: [num_samples, num_features]
-y  # shape: [num_samples]
-```
-
-当前阶段 2 使用外层 `80% development / 20% test`，并在 development 内做 5 折选择；标准化、
-填补、筛选器拟合、相关矩阵和搜索期模型训练都不得使用最终 test。
-
-## 结果约定
-
-- `experiments/` 保存程序级原始产物，便于复现；
-- `results/tables/` 保存整理后的主表和补充表；
-- `results/figures/` 保存论文或汇报用图；
-- `results/models/` 保存必要的模型、特征掩码或缓存快照；
-- [documents/experiment-log.md](documents/experiment-log.md) 记录每次实验目标、命令、数据版本、随机种子和结论。
-
-## 测试与检查
-
-提交改动前建议运行：
-
-```bash
-ruff format --check .
-ruff check .
-pytest
-```
-
-如果只想确认主流程是否能跑通，可先运行：
-
-```bash
-python src/run_irfs.py --dataset wdbc --seeds 42 --state-encoder fixed
-```
-
-## 上游来源
-
-- Upstream: [Yigal-Meshulam/interactive-rl-feature-selection](https://github.com/Yigal-Meshulam/interactive-rl-feature-selection)
-- Imported commit: `f777b4d3e8dd4b89869efd94f28afb7128fa7617`
-- License: MIT, see [LICENSE](LICENSE)
